@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>23 The Pass Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&amp;family=Overpass+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#C9D1D4;color:#15191B;font-family:Overpass,sans-serif;overflow:hidden;position:relative}.t{display:flex;justify-content:space-between;padding:22px 32px 0;font-size:18px;height:70px}.t b{font-size:23px;font-weight:900}
+.g{display:grid;grid-template-columns:repeat(7,1fr);height:830px}section{padding:0 11px;border-right:2px solid #B2BDC1;display:grid;align-content:start;gap:16px}section.me{background:#E9EEEF}section.dn{background:#22292C;border:0}
+header{margin:0 -11px -8px;height:50px;background:#75838A;background:#4E5A60;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:3px 14px 0;font-size:19px;position:relative;z-index:0}header b{font-weight:800}.me header{background:#B3121B}
+.k{position:relative;z-index:1;font-family:'Overpass Mono',monospace;text-align:left;padding:13px 13px 20px;font-size:14px;line-height:1.4;min-height:112px;box-shadow:0 8px 14px -8px rgba(30,40,45,.5);clip-path:polygon(0 0,100% 0,100% 95%,94% 100%,88% 95%,82% 100%,76% 95%,70% 100%,64% 95%,58% 100%,52% 95%,46% 100%,40% 95%,34% 100%,28% 95%,22% 100%,16% 95%,10% 100%,4% 95%,0 100%)}
+.k b{display:block;font-size:17px;line-height:1.25;margin:5px 0}.k span{display:block}.k .h{border-bottom:2px dashed #15191B;padding-bottom:5px}.k strong{display:block;color:#A30F18;font-size:15px;line-height:1.3;margin-top:3px}
+</style>
+</helmet>
+<div class="r"><div class="t"><b>Arbiter</b><span>White is Harbor, yellow is Lantern, pink is Kiln, green is Tern.</span></div><div class="g"><section class=""><header><b>Ideas</b><span>4</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Shared trips</b></button><button class="k" style="background:#FBE98B;transform:rotate(0.8deg)"><span class="h">Lantern</span><b>Voice bookmarks</b></button><button class="k" style="background:#F6C1C6;transform:rotate(-0.5deg)"><span class="h">Kiln</span><b>Smaller model</b></button><button class="k" style="background:#BFE3D0;transform:rotate(1.0deg)"><span class="h">Tern</span><b>Bird calls map</b></button></section><section class=""><header><b>Ready</b><span>3 of 5</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Harbor photos</b><span>Next for Codex</span></button><button class="k" style="background:#FBE98B;transform:rotate(0.8deg)"><span class="h">Lantern</span><b>Dark theme</b><span>Next for Claude</span></button><button class="k" style="background:#BFE3D0;transform:rotate(-0.5deg)"><span class="h">Tern</span><b>Label 200 clips</b><span>Next for agy</span></button></section><section class=""><header><b>Building</b><span>4 of 4</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Tide store</b><span>Codex, atlas</span><strong>May it force a push?</strong></button><button class="k" style="background:#FFFFFF;transform:rotate(0.8deg)"><span class="h">Harbor</span><b>Age label</b><span>Claude, moss</span><span>6 min</span></button><button class="k" style="background:#FBE98B;transform:rotate(-0.5deg)"><span class="h">Lantern</span><b>Page turn</b><span>Codex, atlas</span><span>4 tests fail</span></button><button class="k" style="background:#BFE3D0;transform:rotate(1.0deg)"><span class="h">Tern</span><b>Call model</b><span>Claude, atlas</span><span>52 min</span></button></section><section class=""><header><b>Review</b><span>2 of 3</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Map loader</b><span>OpenCode, pebble</span><span>11 min</span></button><button class="k" style="background:#F6C1C6;transform:rotate(0.8deg)"><span class="h">Kiln</span><b>Clean data</b><span>OpenCode, atlas</span><span>3 min</span></button></section><section class=""><header><b>Testing</b><span>2 of 3</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Units</b><span>agy, quarry</span><span>Machine asleep</span></button><button class="k" style="background:#FBE98B;transform:rotate(0.8deg)"><span class="h">Lantern</span><b>Font size</b><span>agy, moss</span><span>9 of 12 pass</span></button></section><section class="me"><header><b>Your call</b><span>2</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Tide alert</b><span>All checks pass</span><strong>Merge it?</strong></button><button class="k" style="background:#F6C1C6;transform:rotate(0.8deg)"><span class="h">Kiln</span><b>Round 2</b><span>Worse than round 1</span><strong>Stop or go on?</strong></button></section><section class="dn"><header><b>Done</b><span>4</span></header><button class="k" style="background:#FFFFFF;transform:rotate(-1.1deg)"><span class="h">Harbor</span><b>Tide files</b><span>Merged today</span></button><button class="k" style="background:#FFFFFF;transform:rotate(0.8deg)"><span class="h">Harbor</span><b>Places</b><span>Merged Tuesday</span></button><button class="k" style="background:#FBE98B;transform:rotate(-0.5deg)"><span class="h">Lantern</span><b>Reader</b><span>Merged Monday</span></button><button class="k" style="background:#F6C1C6;transform:rotate(1.0deg)"><span class="h">Kiln</span><b>Round 1</b><span>Closed Monday</span></button></section></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

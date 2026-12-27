@@ -1,0 +1,620 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Allotment.dc.html": {
+   "h": 900,
+   "title": "09 Allotment",
+   "w": 1440,
+   "x": 0,
+   "y": 2480
+  },
+  "Centre-Court.dc.html": {
+   "h": 900,
+   "title": "07 Centre Court",
+   "w": 1440,
+   "x": 3080,
+   "y": 1240
+  },
+  "Core-Sample.dc.html": {
+   "h": 900,
+   "title": "19 Core Sample",
+   "w": 1440,
+   "x": 3080,
+   "y": 4960
+  },
+  "Full-Score.dc.html": {
+   "h": 900,
+   "title": "05 Full Score",
+   "w": 1440,
+   "x": 0,
+   "y": 1240
+  },
+  "Gatework.dc.html": {
+   "h": 900,
+   "title": "16 Gatework",
+   "w": 1440,
+   "x": 4620,
+   "y": 3720
+  },
+  "Harbor-Lights.dc.html": {
+   "h": 900,
+   "title": "20 Harbor Lights",
+   "w": 1440,
+   "x": 4620,
+   "y": 4960
+  },
+  "Main.dc.html": {
+   "h": 900,
+   "title": "01 Simul",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Night-Line.dc.html": {
+   "h": 900,
+   "title": "04 Night Line",
+   "w": 1440,
+   "x": 4620,
+   "y": 0
+  },
+  "Open-Line.dc.html": {
+   "h": 900,
+   "title": "03 Open Line",
+   "w": 1440,
+   "x": 3080,
+   "y": 0
+  },
+  "Plain-Words.dc.html": {
+   "h": 900,
+   "title": "11 Plain Words",
+   "w": 1440,
+   "x": 3080,
+   "y": 2480
+  },
+  "Plan-Set.dc.html": {
+   "h": 900,
+   "title": "08 Plan Set",
+   "w": 1440,
+   "x": 4620,
+   "y": 1240
+  },
+  "Pressure-Chart.dc.html": {
+   "h": 900,
+   "title": "13 Pressure Chart",
+   "w": 1440,
+   "x": 0,
+   "y": 3720
+  },
+  "Prompt-Book.dc.html": {
+   "h": 900,
+   "title": "06 Prompt Book",
+   "w": 1440,
+   "x": 1540,
+   "y": 1240
+  },
+  "Quiet-Desk.dc.html": {
+   "h": 900,
+   "title": "17 Quiet Desk",
+   "w": 1440,
+   "x": 0,
+   "y": 4960
+  },
+  "Quilt.dc.html": {
+   "h": 900,
+   "title": "14 Quilt",
+   "w": 1440,
+   "x": 1540,
+   "y": 3720
+  },
+  "Sorting-Office.dc.html": {
+   "h": 900,
+   "title": "10 Sorting Office",
+   "w": 1440,
+   "x": 1540,
+   "y": 2480
+  },
+  "Team-Sheet.dc.html": {
+   "h": 900,
+   "title": "12 Team Sheet",
+   "w": 1440,
+   "x": 4620,
+   "y": 2480
+  },
+  "The-Pass.dc.html": {
+   "h": 900,
+   "title": "02 The Pass",
+   "w": 1440,
+   "x": 1540,
+   "y": 0
+  },
+  "The-Sheet.dc.html": {
+   "h": 900,
+   "title": "18 The Sheet",
+   "w": 1440,
+   "x": 1540,
+   "y": 4960
+  },
+  "While-You-Were-Out.dc.html": {
+   "h": 900,
+   "title": "15 While You Were Out",
+   "w": 1440,
+   "x": 3080,
+   "y": 3720
+  },
+  "Night-Line-Board.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "21 Night Line Board",
+   "page": "kanban"
+  },
+  "Gatework-Board.dc.html": {
+   "x": 1540,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "22 Gatework Board",
+   "page": "kanban"
+  },
+  "The-Pass-Board.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "23 The Pass Board",
+   "page": "kanban"
+  },
+  "Daybreak-Board.dc.html": {
+   "x": 0,
+   "y": 1240,
+   "w": 1440,
+   "h": 900,
+   "title": "24 Daybreak Board",
+   "page": "kanban"
+  },
+  "Daybreak-Phone.dc.html": {
+   "x": 1540,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "24 Daybreak, phone",
+   "page": "kanban"
+  },
+  "Quilt-Board.dc.html": {
+   "x": 2030,
+   "y": 1240,
+   "w": 1440,
+   "h": 900,
+   "title": "25 Quilt Board",
+   "page": "kanban"
+  },
+  "Quiet-Board.dc.html": {
+   "x": 3570,
+   "y": 1240,
+   "w": 1440,
+   "h": 900,
+   "title": "26 Quiet Board",
+   "page": "kanban"
+  },
+  "Stained-Glass-Board.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "28 Stained Glass",
+   "page": "themes"
+  },
+  "Overworld-Board.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 1440,
+   "h": 900,
+   "title": "31 Overworld",
+   "page": "themes"
+  },
+  "Moonrise-Board.dc.html": {
+   "x": 1540,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "33 Moonrise",
+   "page": "themes"
+  },
+  "Ember-Board.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "34 Ember",
+   "page": "themes"
+  },
+  "Fog-Board.dc.html": {
+   "x": 1540,
+   "y": 1560,
+   "w": 1440,
+   "h": 900,
+   "title": "35 Fog",
+   "page": "themes"
+  },
+  "E-Paper-Board.dc.html": {
+   "x": 3080,
+   "y": 1560,
+   "w": 1440,
+   "h": 900,
+   "title": "36 E-Paper",
+   "page": "themes"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-25T14:27:55Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "themes"
+ },
+ "notes": {
+  "n01": {
+   "fill": "gray",
+   "size": 24,
+   "text": "One person plays many boards. You walk to each board that waits, make a move and leave. Best at: many projects at once. Risk: chess can feel like a contest with your own team.",
+   "w": 760,
+   "x": 0,
+   "y": 940
+  },
+  "n02": {
+   "fill": "gray",
+   "size": 24,
+   "text": "A kitchen pass. Work hangs as tickets, oldest first, and nothing leaves without your call. Best at: speed and order. Risk: tickets hold little text, so long decisions need a second view.",
+   "w": 760,
+   "x": 1540,
+   "y": 940
+  },
+  "n03": {
+   "fill": "gray",
+   "size": 24,
+   "text": "The conversation is the product. Choices appear inside it, and every worker is one tap away. Best at: how you want to work, talking to the conductor. Risk: a chat hides the whole picture.",
+   "w": 760,
+   "x": 3080,
+   "y": 940
+  },
+  "n04": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Projects are lines, tasks are stations and agents are trains. Your decisions are the interchanges. Best at: showing that one answer unblocks two projects. Risk: a real map needs careful automatic layout.",
+   "w": 760,
+   "x": 4620,
+   "y": 940
+  },
+  "n05": {
+   "fill": "gray",
+   "size": 24,
+   "text": "You are the conductor’s conductor. Each agent has a staff, notes are finished steps, and a fermata marks where one holds for you. Best at: seeing who works, rests or waits. Risk: only people who like scores will read it quickly.",
+   "w": 760,
+   "x": 0,
+   "y": 2180
+  },
+  "n06": {
+   "fill": "gray",
+   "size": 24,
+   "text": "The ledger is a script. Each action is a cue in the margin, tied to the line that explains it. Best at: seeing why a question exists. Risk: it depends on a well-written ledger.",
+   "w": 760,
+   "x": 1540,
+   "y": 2180
+  },
+  "n07": {
+   "fill": "gray",
+   "size": 24,
+   "text": "One question owns the whole screen, and each half is an answer. The phone uses the same court. Best at: clearing the inbox in a minute. Risk: some questions have more than two sides.",
+   "w": 760,
+   "x": 3080,
+   "y": 2180
+  },
+  "n08": {
+   "fill": "gray",
+   "size": 24,
+   "text": "A project is a building. Epics are rooms, solid walls are built and dashed walls are ideas. A revision cloud marks what needs approval. Best at: spec changes. Risk: rooms suggest an order that software may not have.",
+   "w": 760,
+   "x": 4620,
+   "y": 2180
+  },
+  "n09": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Projects are garden beds. Finished tasks bloom, waiting work dries out and ideas are seed packets. Best at: ideas and quiet projects, with no guilt. Risk: too soft for a dense work day.",
+   "w": 760,
+   "x": 0,
+   "y": 3420
+  },
+  "n10": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Every request is a letter: a stamp for the agent, a postmark for the machine and time, and a reply card. Best at: a calm inbox with clear origin. Risk: one letter at a time is slow for thirty items.",
+   "w": 760,
+   "x": 1540,
+   "y": 3420
+  },
+  "n11": {
+   "fill": "gray",
+   "size": 24,
+   "text": "No panels at all. Arbiter writes one short briefing, and the choices are words inside it. Best at: the phone and the first minute of the day. Risk: it needs very good writing from a model, every time.",
+   "w": 760,
+   "x": 3080,
+   "y": 3420
+  },
+  "n12": {
+   "fill": "gray",
+   "size": 24,
+   "text": "A matchday programme. Agents have roles and positions, and you make substitutions when quota runs out. Best at: choosing who does the work. Risk: it is about the team more than about the task.",
+   "w": 760,
+   "x": 4620,
+   "y": 3420
+  },
+  "n13": {
+   "fill": "gray",
+   "size": 24,
+   "text": "A weather map of your attention. Low pressure forms where work waits for you, and a front shows what blocks what. Best at: where to look first. Risk: the forecast must be honest, or it is only decoration.",
+   "w": 760,
+   "x": 0,
+   "y": 4660
+  },
+  "n14": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Each project is a quilt block and each finished task is sewn in. Loose patches are ready to merge, and gaps are still open. Best at: the pride of progress, seen at once. Risk: nine patches cannot show ninety tasks.",
+   "w": 760,
+   "x": 1540,
+   "y": 4660
+  },
+  "n15": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Your absence as a comic. Each panel is one real event, and the last empty panel is your answer. Best at: catching up fast, with a smile. Risk: charming for a week, perhaps tiring after a year.",
+   "w": 760,
+   "x": 3080,
+   "y": 4660
+  },
+  "n16": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Work moves down a canal. Each lock is a real check, and only the last gate is yours. Best at: making “done” mean done. Risk: it shows one project well, but not ten.",
+   "w": 760,
+   "x": 4620,
+   "y": 4660
+  },
+  "n17": {
+   "fill": "gray",
+   "size": 24,
+   "text": "The familiar three-pane app, made with great care. Everything is where you expect it. Best at: daily use for years. Risk: nobody will remember it.",
+   "w": 760,
+   "x": 0,
+   "y": 5900
+  },
+  "n18": {
+   "fill": "gray",
+   "size": 24,
+   "text": "One dense table for everything, driven by the keyboard. Best at: thirty items, many projects and speed. Risk: no comfort for a new user, and it does not fit a phone.",
+   "w": 760,
+   "x": 1540,
+   "y": 5900
+  },
+  "n19": {
+   "fill": "gray",
+   "size": 24,
+   "text": "The ledger as rock layers. New work settles on top, failed ideas are faults and old sprints compress. Best at: a project’s memory, and compaction. Risk: weak for quick answers.",
+   "w": 760,
+   "x": 3080,
+   "y": 5900
+  },
+  "n20": {
+   "fill": "gray",
+   "size": 24,
+   "text": "Each machine is a lighthouse and each project is a ship. A dark light is a sleeping machine, and your beam shows where you are. Best at: the private network. Risk: machines matter less than decisions.",
+   "w": 760,
+   "x": 4620,
+   "y": 5900
+  },
+  "title": {
+   "kind": "title1",
+   "maxW": 6060,
+   "text": "Arbiter: 20 concepts, with invented projects and numbers",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n21": {
+   "x": 0,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Swimlane kanban. Each project is a line, each column is a stage and cards ride the line to the right. Best at: many projects at once. Risk: ten projects need a scroll.",
+   "page": "kanban"
+  },
+  "n22": {
+   "x": 1540,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Kanban as a canal. A column limit is the size of a lock, and a gate is the check between two stages. Best at: showing why a card cannot move. Risk: it needs strong discipline to stay readable with fifty cards.",
+   "page": "kanban"
+  },
+  "n23": {
+   "x": 3080,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Kitchen tickets on a rail for each stage. Paper color shows the project, and red ink shows what needs you. Best at: a dense board that still has character. Risk: small text on tickets.",
+   "page": "kanban"
+  },
+  "n24": {
+   "x": 0,
+   "y": 2180,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Work moves from night to morning. The color tells you the stage before you read a word. Best at: beauty with a plain, familiar kanban. Risk: strong color all day needs a calmer second theme.",
+   "page": "kanban"
+  },
+  "n25": {
+   "x": 1540,
+   "y": 2180,
+   "w": 390,
+   "size": "m",
+   "fill": "gray",
+   "text": "The same board on the phone. The sky at the top is all seven columns with their counts. Tap or swipe to change column.",
+   "page": "kanban"
+  },
+  "n26": {
+   "x": 2030,
+   "y": 2180,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Cards are pieces of cloth with a pattern for each project. The Done column becomes a real quilt. Best at: making Done rewarding. Risk: the sewing words need the plain stage names beside them.",
+   "page": "kanban"
+  },
+  "n27": {
+   "x": 3570,
+   "y": 2180,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "The familiar kanban, made with care. Ideas and Done fold away, and a card opens beside the board with its checks and its path. Best at: daily work from day one. Risk: it looks like other good tools.",
+   "page": "kanban"
+  },
+  "ktitle": {
+   "x": 0,
+   "y": -300,
+   "kind": "title1",
+   "maxW": 4520,
+   "text": "Kanban boards: the same 21 cards, six ways",
+   "page": "kanban"
+  },
+  "n29": {
+   "x": 0,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "Seven windows. Glass is dark at the idea and fills with light as work moves right. Pale gold panes need you. Best at: drama, and a Done column that feels earned. Risk: strong color, so it is a theme for an evening mood.",
+   "page": "themes"
+  },
+  "n32": {
+   "x": 0,
+   "y": 2500,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "The board is a game map. Work leaves the village, passes the building site, the woods and the volcano, and stops at your castle gate. Best at: fun, with clear places. Risk: a pixel font is slower to read in long text.",
+   "page": "themes"
+  },
+  "n34": {
+   "x": 1540,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "For tired eyes. The night partner of Daybreak: the moon fills as work moves right. Soft blue-gray text, no white and no pure black. Cards that need you hold a little moonlight. Risk: dim in a sunny room.",
+   "page": "themes"
+  },
+  "n35": {
+   "x": 3080,
+   "y": 940,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "For tired eyes. A fire late at night: ideas are cold wood, active work is warm, and Done is gray ash. Only what needs you glows. Warm colors with very little blue light. Risk: project colors are not possible, so the symbols must work.",
+   "page": "themes"
+  },
+  "n36": {
+   "x": 1540,
+   "y": 2500,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "For tired eyes, by day. Ideas are half lost in the mist, and work gets clearer as it comes near. Soft sage, no bright white, and one warm clay color for what needs you. Risk: low energy, by design.",
+   "page": "themes"
+  },
+  "n37": {
+   "x": 3080,
+   "y": 2500,
+   "w": 760,
+   "size": "m",
+   "fill": "gray",
+   "text": "For tired eyes. Gray paper, gray ink, no color, no shadows and no motion, with a typeface made for easy reading. The bar fills with dots as work moves right. Black cards need you. It would also suit a real e-ink screen. Risk: plain, on purpose.",
+   "page": "themes"
+  },
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "kind": "title1",
+   "maxW": 4520,
+   "text": "Dark themes",
+   "page": "themes"
+  },
+  "t2": {
+   "x": 0,
+   "y": 1260,
+   "kind": "title1",
+   "maxW": 4520,
+   "text": "Light themes",
+   "page": "themes"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "The-Pass.dc.html",
+  "Open-Line.dc.html",
+  "Night-Line.dc.html",
+  "Full-Score.dc.html",
+  "Prompt-Book.dc.html",
+  "Centre-Court.dc.html",
+  "Plan-Set.dc.html",
+  "Allotment.dc.html",
+  "Sorting-Office.dc.html",
+  "Plain-Words.dc.html",
+  "Team-Sheet.dc.html",
+  "Pressure-Chart.dc.html",
+  "Quilt.dc.html",
+  "While-You-Were-Out.dc.html",
+  "Gatework.dc.html",
+  "Quiet-Desk.dc.html",
+  "The-Sheet.dc.html",
+  "Core-Sample.dc.html",
+  "Harbor-Lights.dc.html",
+  "Night-Line-Board.dc.html",
+  "Gatework-Board.dc.html",
+  "The-Pass-Board.dc.html",
+  "Daybreak-Board.dc.html",
+  "Daybreak-Phone.dc.html",
+  "Quilt-Board.dc.html",
+  "Quiet-Board.dc.html",
+  "Stained-Glass-Board.dc.html",
+  "Overworld-Board.dc.html",
+  "Moonrise-Board.dc.html",
+  "Ember-Board.dc.html",
+  "Fog-Board.dc.html",
+  "E-Paper-Board.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "concepts",
+   "name": "First 20 concepts"
+  },
+  {
+   "id": "kanban",
+   "name": "Kanban boards"
+  },
+  {
+   "id": "themes",
+   "name": "New themes"
+  }
+ ],
+ "title": "Arbiter: 20 concepts"
+}

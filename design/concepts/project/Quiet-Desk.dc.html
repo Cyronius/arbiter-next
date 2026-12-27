@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>17 Quiet Desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#fff;color:#1A211E;font-family:'Hanken Grotesk',sans-serif;display:grid;grid-template-columns:232px 408px 1fr;overflow:hidden;font-size:15px}
+.r ul{list-style:none;margin:0;padding:0}.n{background:#EEF1EF;padding:22px 12px}.n>b{display:block;padding:0 12px 18px;font-size:17px}.n li button{width:100%;height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:7px;font-weight:500;text-align:left}.n li span{margin-left:auto;color:#56625C;font-variant-numeric:tabular-nums}.n .on{background:#D5E3DB;font-weight:600}.n h2{font-size:14px;color:#56625C;font-weight:600;padding:22px 12px 8px;margin:0}.n i{width:10px;height:10px;border-radius:3px}
+.l{border-right:1px solid #DFE4E1;padding:20px 10px}.l h1{font-size:21px;margin:0;padding:0 14px 14px;font-weight:650}.l li button{width:100%;display:grid;grid-template-columns:1fr auto;text-align:left;padding:13px 14px;border-radius:9px;gap:3px 12px}.l li b{font-weight:600;font-size:16px}.l li span{grid-row:2;color:#56625C}.l li i{font-style:normal;color:#56625C;font-variant-numeric:tabular-nums}.l .on{background:#0E6B4C;color:#fff}.l .on span,.l .on i{color:#D3EBDF}
+.d{padding:52px 64px;display:flex;flex-direction:column}.d h2{font-size:32px;line-height:1.18;margin:0 0 12px;letter-spacing:-.02em;font-weight:650}.d p{font-size:18px;line-height:1.55;margin:0 0 24px;max-width:620px;color:#36423C}
+pre{margin:0 0 26px;background:#F4F6F5;border-radius:9px;padding:18px 20px;font:15px/1.6 'Cascadia Code',Consolas,monospace}.x{display:grid;grid-template-columns:150px 1fr;row-gap:11px;font-size:16px;margin:0}.x dt{color:#56625C}.x dd{margin:0}
+.a{margin-top:auto;display:flex;gap:10px;align-items:center}.a button{height:46px;padding:0 20px;border-radius:9px;font-weight:600;font-size:16px;border:1px solid #BAC4BE}.a button:first-child{background:#0E6B4C;border-color:#0E6B4C;color:#fff}.a kbd{font:inherit;font-size:14px;margin-left:10px;opacity:.8}
+</style>
+</helmet>
+<div class="r"><nav class="n"><b>Arbiter</b><ul><li><button class="on">Waiting<span>6</span></button></li><li><button class="">Working<span>4</span></button></li><li><button class="">Sprint 4<span>9/11</span></button></li><li><button class="">Requirements<span>3</span></button></li><li><button class="">Machines<span>4/5</span></button></li></ul><h2>Projects</h2><ul><li><button><i style="background:#C4472F"></i>Harbor<span>3</span></button></li><li><button><i style="background:#B7791F"></i>Kiln<span>1</span></button></li><li><button><i style="background:#2F6DB5"></i>Lantern<span>1</span></button></li><li><button><i style="background:#5E7F3A"></i>Orchard<span></span></button></li><li><button><i style="background:#7A5AA6"></i>Tern<span></span></button></li><li><button><i style="background:#8A9099"></i>Fernway<span>1</span></button></li></ul></nav><section class="l"><h1>Waiting for you</h1><ul><li><button class="on"><b>Replace the branch tide-cache?</b><span>Harbor, Codex on atlas</span><i>2 h</i></button></li><li><button class=""><b>Stop round 2 or continue?</b><span>Kiln, Claude on atlas</span><i>40 min</i></button></li><li><button class=""><b>Keep tide data 24 or 72 hours?</b><span>Harbor, conductor</span><i>1 h</i></button></li><li><button class=""><b>Approve LANTERN-FONT-SIZE</b><span>Lantern, Claude on moss</span><i>9 min</i></button></li><li><button class=""><b>Review sprint 4</b><span>Harbor, conductor</span><i>4 min</i></button></li><li><button class=""><b>End project Fernway?</b><span>Quiet for 63 days</span><i>1 d</i></button></li></ul></section>
+<section class="d"><h2>Codex wants to replace the branch tide-cache</h2><p>It removed a 40 MB file from the branch history. A normal push now fails, so it needs a forced one.</p><pre>git push --force origin tide-cache</pre>
+<dl class="x"><dt>Changes</dt><dd>6 commits on this branch only</dd><dt>Way back</dt><dd>The old version stays on moss</dd><dt>Classifier</dt><dd>Ask: rewrites shared history</dd><dt>Unblocks</dt><dd>Alert lead time, age label</dd><dt>Evidence</dt><dd><a href="#" style="color:#0E6B4C">Transcript</a>, <a href="#" style="color:#0E6B4C">change</a>, <a href="#" style="color:#0E6B4C">14 test results</a></dd></dl>
+<div class="a"><button>Allow once<kbd>Y</kbd></button><button>Always allow here<kbd>A</kbd></button><button>Deny<kbd>N</kbd></button><button>Never allow</button></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

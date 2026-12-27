@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>18 The Sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#2B2E24;color:#E9E8D8;font-family:'Sofia Sans Semi Condensed',sans-serif;overflow:hidden;font-size:19px;display:flex;flex-direction:column}
+.t{display:flex;gap:10px;align-items:center;padding:16px 28px}.t b{font-size:21px;margin-right:18px}.t button{height:38px;padding:0 15px;border-radius:5px;background:#3B3F32;font-size:18px}.t button.on{background:#E9E8D8;color:#23261D;font-weight:600}.t input{margin-left:auto;width:360px;height:38px;background:#1F2219;border:1px solid #6A6F5A;border-radius:5px;color:#E9E8D8;font:inherit;padding:0 12px}.t input::placeholder{color:#B3B5A0}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;color:#B9BBA6;padding:8px 12px;border-bottom:1px solid #6A6F5A;font-size:17px}td{padding:0 12px;height:45px;border-bottom:1px solid #3B3F32;white-space:nowrap}td:first-child,th:first-child{padding-left:28px;color:#A6A894;width:62px}td b{font-weight:600}.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.w td{background:#383929}tr.on td{background:#FFC46B;color:#241A05!important}td button{height:33px;padding:0 15px;border-radius:5px;border:1px solid #FFC46B;color:#FFC46B;font-weight:600;font-size:17px}tr.on td button{background:#241A05;color:#FFC46B;border-color:#241A05}
+.f{margin-top:auto;background:#1F2219;padding:18px 28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px}.f b{font-size:21px;font-weight:600}.f span{color:#C9CBB6}.f div:last-child{display:flex;gap:22px}.f kbd{font:inherit;font-weight:700;color:#FFC46B;margin-right:7px}
+</style>
+</helmet>
+<div class="r"><div class="t"><b>Arbiter</b><button class="on">Everything</button><button>Waits, 5</button><button>Sprint 4</button><button>By machine</button><button>By agent</button><input aria-label="Filter" placeholder="Filter, for example: harbor failed"></div>
+<table><thead><tr><th>#</th><th>Project</th><th>Item</th><th>Agent</th><th>Machine</th><th>State</th><th class="n">For</th><th>Evidence</th><th class="n">Quota left</th><th>Next</th></tr></thead><tbody><tr class="w on"><td>1</td><td>Harbor</td><td><b>Replace branch tide-cache</b></td><td>Codex</td><td>atlas</td><td style="color:#FFC46B">Waits</td><td class="n">2 h</td><td>14 passed</td><td class="n">65%</td><td><button>Allow</button></td></tr><tr class="w"><td>2</td><td>Harbor</td><td><b>Keep tide data 24 or 72 h</b></td><td>Conductor</td><td>moss</td><td style="color:#FFC46B">Waits</td><td class="n">1 h</td><td></td><td class="n"></td><td><button>Answer</button></td></tr><tr class="w"><td>3</td><td>Kiln</td><td><b>Stop round 2 or continue</b></td><td>Claude</td><td>atlas</td><td style="color:#FFC46B">Waits</td><td class="n">40 min</td><td style="color:#FF9E8A">Worse</td><td class="n">38%</td><td><button>Answer</button></td></tr><tr class="w"><td>4</td><td>Lantern</td><td><b>LANTERN-FONT-SIZE</b></td><td>Claude</td><td>moss</td><td style="color:#FFC46B">Waits</td><td class="n">9 min</td><td>New rule</td><td class="n">38%</td><td><button>Approve</button></td></tr><tr class="w"><td>5</td><td>Harbor</td><td><b>Sprint 4 review</b></td><td>Conductor</td><td>moss</td><td style="color:#FFC46B">Waits</td><td class="n">4 min</td><td>2 stale</td><td class="n"></td><td><button>Review</button></td></tr><tr class=""><td>6</td><td>Harbor</td><td><b>Alert lead time</b></td><td>Claude</td><td>moss</td><td style="color:#A8CFF0">Builds</td><td class="n">6 min</td><td>Not run</td><td class="n">38%</td><td></td></tr><tr class=""><td>7</td><td>Harbor</td><td><b>Map loader</b></td><td>OpenCode</td><td>pebble</td><td style="color:#D3B8F0">Reviews</td><td class="n">11 min</td><td>9 passed</td><td class="n">71%</td><td></td></tr><tr class=""><td>8</td><td>Harbor</td><td><b>Units and rounding</b></td><td>agy</td><td>quarry</td><td style="color:#A6A894">Asleep</td><td class="n">3 h</td><td>Stale</td><td class="n">8%</td><td></td></tr><tr class=""><td>9</td><td>Lantern</td><td><b>Page turn</b></td><td>Codex</td><td>atlas</td><td style="color:#A8CFF0">Builds</td><td class="n">18 min</td><td style="color:#FF9E8A">4 failed</td><td class="n">65%</td><td></td></tr><tr class=""><td>10</td><td>Orchard</td><td><b>Import old lists</b></td><td>Codex</td><td>pebble</td><td style="color:#A9DDB4">Tests</td><td class="n">25 min</td><td>31 passed</td><td class="n">65%</td><td></td></tr><tr class=""><td>11</td><td>Tern</td><td><b>Bird call model</b></td><td>Claude</td><td>atlas</td><td style="color:#A8CFF0">Builds</td><td class="n">52 min</td><td>Not run</td><td class="n">38%</td><td></td></tr><tr class=""><td>12</td><td>Tern</td><td><b>Label 200 clips</b></td><td>agy</td><td>moss</td><td style="color:#D9D8C4">Queued</td><td class="n"></td><td></td><td class="n">8%</td><td></td></tr><tr class=""><td>13</td><td>Kiln</td><td><b>Clean the data</b></td><td>OpenCode</td><td>atlas</td><td style="color:#A9DDB4">Done</td><td class="n">1 h</td><td>Reviewed</td><td class="n">71%</td><td></td></tr><tr class=""><td>14</td><td>Fernway</td><td><b>New photos page</b></td><td></td><td></td><td style="color:#A6A894">Quiet</td><td class="n">63 d</td><td></td><td class="n"></td><td></td></tr></tbody></table>
+<div class="f"><div><b>Codex rewrites 6 commits on tide-cache.</b> <span>The old version stays on moss. The classifier says ask.</span></div><div><span><kbd>Y</kbd>Allow</span><span><kbd>A</kbd>Always here</span><span><kbd>N</kbd>Deny</span><span><kbd>Enter</kbd>Open</span></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

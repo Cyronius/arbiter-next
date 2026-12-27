@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11 Plain Words</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#F7B733;color:#3A1D00;font-family:Gabarito,sans-serif;position:relative;overflow:hidden;padding:52px 96px}
+.p{font-size:49px;line-height:1.34;letter-spacing:-.015em;margin:0;max-width:1180px;font-weight:500}.p+.p{margin-top:34px}
+.p button{font:inherit;letter-spacing:inherit;line-height:1.1;background:#3A1D00;color:#FFE9BF;padding:1px 20px 5px;border-radius:14px}.p button.o{background:#FFE9BF;color:#3A1D00}.p a{color:inherit;text-decoration-thickness:3px;text-underline-offset:7px}
+.f{position:absolute;left:96px;right:96px;bottom:48px;display:flex;justify-content:space-between;font-size:20px;font-weight:500}.g{font-size:22px;font-weight:700;margin-bottom:44px}
+</style>
+</helmet>
+<div class="r"><div class="g">Arbiter</div><p class="p">Good afternoon. Harbor is almost done, but Codex wants to <a href="#">replace a branch</a>. <button>Let it</button> <button class="o">Don’t</button></p>
+<p class="p">Kiln got worse in round 2. I would <button>go back to round 1</button> but you can also <button class="o">try once more</button> with <a href="#">most of tonight’s quota</a>.</p>
+<p class="p">Keep old tide data for <button class="o">24 hours</button> or <button>72 hours</button>? The reviewer says 72. Everything else moves without you.</p>
+<div class="f"><span>Four agents work now. One machine is asleep.</span><span>Last contact with quarry: 09:40</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

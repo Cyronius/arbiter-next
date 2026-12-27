@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>26 Quiet Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#fff;color:#1A211E;font-family:'Hanken Grotesk',sans-serif;overflow:hidden;font-size:15px;display:grid;grid-template-rows:64px 1fr;grid-template-columns:1fr 356px}
+.t{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid #DFE4E1}.t b{font-size:18px;margin-right:16px}.t button{height:36px;padding:0 14px;border-radius:8px;font-weight:500}.t .on{background:#E3ECE7;font-weight:600}.t .y{margin-left:auto;background:#FFE08A;font-weight:600}
+.k{display:grid;grid-template-columns:46px repeat(5,1fr) 46px;gap:8px;padding:14px 12px}.k>button{background:#F1F4F2;border-radius:10px;display:flex;justify-content:center;padding-top:16px}.k>button span{writing-mode:vertical-rl;font-weight:600;font-size:16px}
+section{background:#F1F4F2;border-radius:10px;padding:8px;display:grid;gap:8px;align-content:start;min-width:0}header{display:flex;justify-content:space-between;padding:6px 6px 4px}h2{font-size:16px;margin:0;font-weight:650}em{font-style:normal;color:#56625C}em.f{color:#9A3412;font-weight:700}
+.c{background:#fff;border-radius:8px;padding:12px;text-align:left;box-shadow:0 1px 2px rgba(20,40,30,.14)}.c span{display:block;color:#56625C;line-height:1.4}.c b{display:block;font-size:17px;font-weight:650;margin:3px 0 2px}.c .q{display:flex;align-items:center;gap:7px}.q i{width:9px;height:9px;border-radius:3px}.c strong{display:inline-block;background:#FFE08A;border-radius:6px;padding:4px 9px;margin-top:8px;font-weight:600}.c .bad{color:#A32A12;font-weight:600}.c.on{outline:2.5px solid #0E6B4C}
+aside{border-left:1px solid #DFE4E1;padding:24px;display:flex;flex-direction:column}aside h1{font-size:26px;margin:6px 0 8px;letter-spacing:-.02em;font-weight:650}aside p{font-size:16px;line-height:1.5;margin:0 0 18px;color:#36423C}aside h3{font-size:16px;margin:0 0 6px}aside ul{list-style:none;padding:0;margin:0 0 20px;font-size:16px}aside li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #E6EAE8}aside li span{color:#0E6B4C;font-weight:600}aside li span.n{color:#8A4B00}
+.a{margin-top:auto;display:grid;gap:8px}.a button{height:46px;border-radius:9px;font-weight:600;font-size:16px;border:1px solid #BAC4BE}.a button:first-child{background:#0E6B4C;color:#fff;border-color:#0E6B4C}
+</style>
+</helmet>
+<div class="r"><div class="t"><b>Arbiter</b><button class="on">Board</button><button>Inbox</button><button>Sprint 4</button><button>All projects</button><button>All agents</button><button class="y">3 need you</button></div><div class="k"><button aria-label="Open Ideas"><span>Ideas, 4</span></button><section><header><h2>Ready</h2><em class="">3 of 5</em></header><button class="c"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Harbor photos</b><span>Next for Codex</span></button><button class="c"><span class="q"><i style="background:#2F6DB5"></i>Lantern</span><b>Dark theme</b><span>Next for Claude</span></button><button class="c"><span class="q"><i style="background:#4F7331"></i>Tern</span><b>Label 200 clips</b><span>Next for agy</span></button></section><section><header><h2>Building</h2><em class="f">4 of 4</em></header><button class="c"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Tide store</b><span>Codex, atlas</span><strong>May it force a push?</strong></button><button class="c"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Age label</b><span>Claude, moss</span><span class="">6 min</span></button><button class="c"><span class="q"><i style="background:#2F6DB5"></i>Lantern</span><b>Page turn</b><span>Codex, atlas</span><span class="bad">4 tests fail</span></button><button class="c"><span class="q"><i style="background:#4F7331"></i>Tern</span><b>Call model</b><span>Claude, atlas</span><span class="">52 min</span></button></section><section><header><h2>Review</h2><em class="">2 of 3</em></header><button class="c"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Map loader</b><span>OpenCode, pebble</span><span class="">11 min</span></button><button class="c"><span class="q"><i style="background:#A8690F"></i>Kiln</span><b>Clean data</b><span>OpenCode, atlas</span><span class="">3 min</span></button></section><section><header><h2>Testing</h2><em class="">2 of 3</em></header><button class="c"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Units</b><span>agy, quarry</span><span class="">Machine asleep</span></button><button class="c"><span class="q"><i style="background:#2F6DB5"></i>Lantern</span><b>Font size</b><span>agy, moss</span><span class="">9 of 12 pass</span></button></section><section><header><h2>Your call</h2><em class="">2</em></header><button class="c on"><span class="q"><i style="background:#C4472F"></i>Harbor</span><b>Tide alert</b><span>All checks pass</span><strong>Merge it?</strong></button><button class="c"><span class="q"><i style="background:#A8690F"></i>Kiln</span><b>Round 2</b><span>Worse than round 1</span><strong>Stop or go on?</strong></button></section><button aria-label="Open Done"><span>Done, 4</span></button></div><aside><span class="q" style="display:flex;align-items:center;gap:7px"><i style="background:#C4472F"></i>Harbor, sprint 4</span><h1>Tide alert</h1><p>When a tide is 30 minutes from the user’s mark, the app shall send one alert.</p><h3>Checks before Done</h3><ul><li>Tests at this commit<span>14 passed</span></li><li>Review by OpenCode<span>Clear</span></li><li>Open questions<span>None</span></li><li>Check at the harbor wall<span class="n">Not done</span></li></ul><h3>Path of this card</h3><ul><li>Built by Claude, moss<span>41 min</span></li><li>Sent back once<span class="n">1 fault</span></li><li>Tested by agy<span>6 min</span></li></ul><div class="a"><button>Merge and move to Done</button><button>Send back to Building</button></div></aside></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

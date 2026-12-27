@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 Sorting Office</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#A8121C;font-family:'Zilla Slab',serif;color:#10264F;position:relative;overflow:hidden}
+.w{position:absolute;left:48px;top:96px;width:480px;bottom:48px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:12px}.h{position:absolute;left:48px;top:34px;color:#fff;font-size:26px;font-weight:700}
+.p{background:#6E0910;border-radius:4px;display:grid;grid-template-rows:1fr auto;color:#fff;text-align:left;position:relative;box-shadow:inset 0 14px 18px -8px rgba(30,0,4,.6);overflow:hidden}.p .e{align-self:end;display:block}.p i{display:block;border-top:1px solid #9FB0CC}.p b{background:#fff;color:#10264F;padding:9px 12px;font-size:18px}.p em{position:absolute;right:12px;bottom:9px;color:#A8121C;font:700 18px 'Zilla Slab'}.p.on{outline:4px solid #FFD35C}
+.l{position:absolute;left:592px;right:64px;top:60px;bottom:60px;background:#FBFCFF;box-shadow:0 26px 50px -20px rgba(40,0,5,.7);border:16px solid;border-image:repeating-linear-gradient(135deg,#C8202B 0 22px,#FBFCFF 22px 34px,#1D4E9E 34px 56px,#FBFCFF 56px 68px) 16;padding:44px 52px}
+.st{position:absolute;right:40px;top:36px;display:flex}.sm{width:112px;height:134px;background:#1D4E9E;color:#fff;padding:12px;font-weight:700;font-size:18px;line-height:1.15;outline:5px dotted #FBFCFF;outline-offset:-3px;display:flex;flex-direction:column;justify-content:space-between}
+.pm{position:absolute;right:128px;top:62px}.l h1{font-size:46px;line-height:1.06;margin:128px 0 20px;letter-spacing:-.02em;font-weight:600;max-width:600px}.l p{font-size:21px;line-height:1.5;margin:0 0 14px;max-width:610px}.to{position:absolute;left:52px;top:44px;font-size:20px;line-height:1.4}
+.a{position:absolute;left:52px;right:52px;bottom:40px;display:flex;gap:14px}.a button{white-space:nowrap;height:60px;padding:0 24px;border-radius:4px;font-weight:700;font-size:20px;border:2px solid #10264F}.a button:first-child{background:#10264F;color:#fff}
+</style>
+</helmet>
+<div class="r"><div class="h">Arbiter</div><div class="w"><button class="p on"><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i><i style="height:9px;background:#E9EEF6;margin:0 7px 0 14px"></i><i style="height:9px;background:#FFFDF8;margin:0 14px 0 8px"></i><i style="height:9px;background:#E9EEF6;margin:0 8px 0 13px"></i><i style="height:9px;background:#FFFDF8;margin:0 15px 0 7px"></i></span><b>Harbor</b><em>3</em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i></span><b>Kiln</b><em>1</em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i><i style="height:9px;background:#E9EEF6;margin:0 7px 0 14px"></i><i style="height:9px;background:#FFFDF8;margin:0 14px 0 8px"></i></span><b>Lantern</b><em>2</em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i></span><b>Fernway</b><em>1</em></button><button class="p "><span class="e"></span><b>Orchard</b><em></em></button><button class="p "><span class="e"></span><b>Tern</b><em></em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i><i style="height:9px;background:#E9EEF6;margin:0 7px 0 14px"></i><i style="height:9px;background:#FFFDF8;margin:0 14px 0 8px"></i></span><b>Permissions</b><em>2</em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i></span><b>Specs</b><em>1</em></button><button class="p "><span class="e"><i style="height:9px;background:#E9EEF6;margin:0 6px 0 4px"></i><i style="height:9px;background:#FFFDF8;margin:0 13px 0 9px"></i></span><b>Reviews</b><em>1</em></button></div><article class="l"><div class="to">To Cyrus<br>From Codex, builder on Harbor</div>
+<svg class="pm" width="190" height="112" viewBox="0 0 190 112" role="img" aria-label="Postmark: atlas, 25 December, 14:02"><g fill="none" stroke="#10264F" stroke-width="2.5"><circle cx="56" cy="56" r="50"></circle><circle cx="56" cy="56" r="34"></circle><path d="M108 30q12-8 24 0t24 0 24 0M108 46q12-8 24 0t24 0 24 0M108 62q12-8 24 0t24 0 24 0M108 78q12-8 24 0t24 0 24 0"></path></g><g font-family="Zilla Slab" font-weight="700" text-anchor="middle" fill="#10264F"><text x="56" y="52" font-size="16">25 Dec</text><text x="56" y="70" font-size="16">14:02</text></g></svg><div class="st"><div class="sm">Codex<span>atlas</span></div></div>
+<h1>May I replace the branch <span style='white-space:nowrap'>tide-cache</span>?</h1><p>I removed a 40 MB file from its history. A normal push fails, so I need a forced one.</p><p>It changes six commits on this branch only. A copy of the old version stays on moss.</p>
+<div class="a"><button>Yes, this once</button><button>Yes, always here</button><button>No</button><button>Write back</button></div></article></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

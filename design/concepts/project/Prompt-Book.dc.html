@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>06 Prompt Book</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Libre+Franklin:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#16306F;color:#0A1638;font-family:'Libre Franklin',sans-serif;position:relative;overflow:hidden}
+.pg{position:absolute;left:64px;top:0;bottom:0;width:760px;background:#C4D6FF;padding:44px 64px 0 72px}.pg h1{font:700 22px 'Courier Prime',monospace;margin:0 0 24px;text-align:center}
+.pg p{font:400 19px/1.55 'Courier Prime',monospace;margin:0 0 20px}.pg p.s{padding-left:96px;padding-right:60px}.pg p b{display:block;text-align:center;padding-right:36px}
+.pg mark{background:#FFE36E;color:inherit}.pg s{color:#40558C}
+.cu{position:absolute;left:824px;right:64px;top:0;bottom:0}.c{position:absolute;left:0;right:0;display:grid;grid-template-columns:96px 128px 1fr;align-items:center;color:#DCE6FF;font-size:17px;line-height:1.4}.c:before{content:"";height:2px;background:#7F9BE0;margin-right:14px}
+.c b{font-size:17px;font-weight:800;letter-spacing:.01em}.c.now{color:#fff}.c.now:before{background:#FFE36E;height:4px}.c.now b{color:#FFE36E;font-size:21px}
+.go{position:absolute;left:96px;right:0;top:474px;background:#0A1638;color:#fff;padding:28px;border-radius:4px}.go h2{font-size:27px;line-height:1.2;margin:0 0 8px;font-weight:700}.go p{margin:0 0 20px;font-size:17px;line-height:1.5;color:#C4D6FF}.go div{display:flex;gap:12px}.go button{white-space:nowrap;height:64px;font-weight:800;font-size:19px;padding:0 24px;border-radius:4px;background:#2FBF71;color:#04190D}.go button+button{background:#E5484D;color:#1B0305}.go button+button+button{background:none;border:2px solid #7F9BE0;color:#fff}
+</style>
+</helmet>
+<div class="r"><section class="pg"><h1>HARBOR, ACT 4</h1><p>The app must show tides with no signal. No account. No tracking.</p><p class="s"><b>CYRUS</b>Use the published tide files, not the live API. It limits us at noon.</p><p>Codex builds a store for seven days of tides. OpenCode reads it and finds one fault.</p><p class="s"><b>REVIEWER</b><s>Keep it in the service worker cache.</s> That lost data after an update. We do not try it again.</p><p><mark>The store is ready to replace the old branch.</mark></p><p class="s"><b>BUILDER</b>I must rewrite the branch history to remove a 40 MB file. I need a yes for that.</p><p>Then the alert: one message, thirty minutes before the tide reaches your mark.</p><p class="s"><b>TESTER</b>I check it at the harbor wall, on a real phone.</p></section>
+<div class="cu"><div class="c" style="top:172px"><b>Cue 11, done</b><span>Decision recorded, December 18</span></div><div class="c" style="top:276px"><b>Cue 12, done</b><span>Seven-day store, 14 tests passed</span></div><div class="c" style="top:368px"><b>Cue 13, cut</b><span>Failed approach, kept as a warning</span></div>
+<div class="c now" style="top:436px"><b>Cue 14</b><span>Stand by</span></div>
+<div class="go"><h2>Rewrite branch tide-cache?</h2><p>This replaces 6 commits on one branch. The old version stays on moss.</p><div><button>Go</button><button>Hold</button><button>Always go here</button></div></div>
+<div class="c" style="top:752px"><b>Cue 15</b><span>Claude waits in the wings with the alert</span></div><div class="c" style="top:826px"><b>Cue 16</b><span>Manual check, needs you at the harbor</span></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

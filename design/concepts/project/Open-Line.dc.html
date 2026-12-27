@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03 Open Line</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#E6E2FF;color:#21104F;font-family:'Bricolage Grotesque',sans-serif;display:grid;grid-template-columns:1fr 372px;overflow:hidden}
+.c{padding:36px 72px 0 72px;display:flex;flex-direction:column}.c>b{font-size:20px}.q{margin-top:auto;display:grid;gap:26px;padding-bottom:28px}
+.a{font-size:29px;line-height:1.28;max-width:800px;letter-spacing:-.01em;margin:0}.u{justify-self:end;font-size:21px;line-height:1.4;background:#21104F;color:#fff;padding:16px 22px;border-radius:22px 22px 4px 22px;max-width:520px;margin:0}
+.o{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:800px}.o button{background:#fff;border-radius:18px;padding:22px;text-align:left}.o strong{display:block;font-size:24px;margin-bottom:6px}.o span{font-size:17px;line-height:1.4;color:#4A3A7C;display:block}
+.d{max-width:800px;display:flex;align-items:center;gap:18px;font-size:18px}.d mark{background:#FFC24A;color:#21104F;padding:5px 12px;border-radius:99px;font-weight:700}
+.in{display:flex;gap:12px;padding:0 0 34px}.in input{flex:1;height:64px;border:2px solid #21104F;background:#fff;border-radius:32px;font:inherit;font-size:20px;padding:0 28px;color:#21104F}.in input::placeholder{color:#5F5290}.in button{height:64px;padding:0 32px;border-radius:32px;background:#FFC24A;font-weight:700;font-size:20px}
+.p{background:#21104F;color:#EDE8FF;padding:36px 32px}.p h2{font-size:20px;margin:0 0 18px}.w{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:15px 0;border-top:1px solid #47338A;text-align:left;width:100%}.w b{display:block;font-size:18px}.w span span{font-size:16px;color:#C6BAF2;line-height:1.35;display:block}.f{width:52px;height:52px;border-radius:50%}
+</style>
+</helmet>
+<div class="r"><section class="c"><b>Arbiter</b><div class="q"><p class="u">Where are we on Harbor?</p>
+<p class="a">Nine of eleven tasks are done. Tides now load without a signal. One choice stops the last two: how long do we keep old tide data?</p>
+<div class="o"><button><strong>72 hours</strong><span>Safer at sea. We show the age of the data.</span></button><button><strong>24 hours</strong><span>Never misleading. Blank after a day offline.</span></button></div>
+<p class="u">72. But make the age really obvious.</p>
+<p class="a">Done. I added “obvious age label” to the spec and gave it to Claude on moss. Codex continues with the cache.</p>
+<div class="d"><mark>2 more wait</mark><span>Kiln asks to stop round 2. Lantern has a spec to approve.</span></div></div>
+<div class="in"><input aria-label="Message to Arbiter" placeholder="Say anything, or name a worker to talk to it directly"><button>Send</button></div></section>
+<aside class="p"><h2>On the line</h2>
+<button class="w"><span class="f" style="background:#FFC24A"></span><span><b>Conductor</b><span>Listening to you</span></span></button>
+<button class="w"><span class="f" style="background:#7FD8BE"></span><span><b>Codex, builder</b><span>Writing the tide cache on atlas</span></span></button>
+<button class="w"><span class="f" style="background:#FF9B85"></span><span><b>Claude, builder</b><span>Starting the age label on moss</span></span></button>
+<button class="w"><span class="f" style="background:#8FB8FF"></span><span><b>OpenCode, reviewer</b><span>Reading the map loader on pebble</span></span></button>
+<button class="w"><span class="f" style="background:#6B5AA6"></span><span><b>agy, tester</b><span>Waiting for quarry to wake</span></span></button></aside></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

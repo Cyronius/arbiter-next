@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>02 The Pass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&amp;family=Overpass+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#C9D1D4;color:#15191B;font-family:Overpass,sans-serif;position:relative;overflow:hidden}
+.rail{position:absolute;left:0;right:0;top:74px;height:34px;background:#8B979C;border-bottom:3px solid #6B777C;border-top:2px solid #E9EEEF}
+.top{display:flex;justify-content:space-between;padding:24px 48px;font-size:18px}.top b{font-weight:900;font-size:22px}
+.ks{position:absolute;top:92px;left:48px;right:48px;display:grid;grid-template-columns:400px 1fr 1fr 1fr;gap:28px;align-items:start}
+.k{font-family:'Overpass Mono',monospace;padding:26px 24px 30px;min-height:270px;font-size:18px;line-height:1.45;box-shadow:0 10px 18px -8px rgba(30,40,45,.45);clip-path:polygon(0 0,100% 0,100% 97%,96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,76% 97%,72% 100%,68% 97%,64% 100%,60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,20% 97%,16% 100%,12% 97%,8% 100%,4% 97%,0 100%)}
+.k header{display:flex;justify-content:space-between;border-bottom:2px dashed #15191B;padding-bottom:10px;margin-bottom:14px}.k header b{font-size:22px}.k footer{margin-top:18px;font-size:15px}.k:first-child{min-height:392px;font-size:21px}.k:first-child header b{font-size:30px}.k:first-child header span{color:#B3121B;font-weight:700}
+.act{position:absolute;left:48px;top:512px;width:400px;display:grid;gap:10px}.act button{height:58px;font-weight:800;font-size:20px;border-radius:5px;background:#fff;border:2px solid #15191B}.act button:first-child{background:#B3121B;color:#fff;border-color:#B3121B}
+.st{position:absolute;left:504px;right:48px;top:452px}.st h2{font-size:26px;font-weight:800;margin:0 0 10px}.st ul{list-style:none;margin:0;padding:0}.st li{display:grid;grid-template-columns:130px 130px 1fr 80px;align-items:center;height:62px;border-top:2px solid #98A4A9;font-size:19px}.st em{font-style:normal}.st i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.st li span{color:#3E494E}
+.sp{position:absolute;left:0;right:0;bottom:0;height:118px;background:#22292C;color:#E9EEEF;display:flex;align-items:center;gap:64px;padding:0 48px;font-size:19px}.sp b{font-size:40px;font-weight:900;margin-right:12px;vertical-align:-5px}
+</style>
+</helmet>
+<div class="r"><div class="top"><b>Arbiter</b><span>Four tickets are up. Oldest first.</span></div><div class="rail"></div><div class="ks"><article class="k" style="background:#fff;transform:rotate(-1.2deg)"><header><b>Harbor</b><span>2 h</span></header><div class="l"><strong>ALLOW A PUSH</strong><br>git push --force<br>branch tide-cache<br><br>Replaces 6 commits.<br>Old copy is on moss.<br>Frees 2 tasks</div><footer>Codex, atlas</footer></article><article class="k" style="background:#FBE98B;transform:rotate(0.8deg)"><header><b>Kiln</b><span>40 min</span></header><div class="l"><strong>CONTINUE OR STOP?</strong><br>Round 2 is worse<br>than round 1</div><footer>Claude, atlas</footer></article><article class="k" style="background:#fff;transform:rotate(-0.5deg)"><header><b>Lantern</b><span>9 min</span></header><div class="l"><strong>APPROVE A SPEC</strong><br>LANTERN-FONT-SIZE<br>2 lines changed</div><footer>Claude, moss</footer></article><article class="k" style="background:#F6C1C6;transform:rotate(1.1deg)"><header><b>Harbor</b><span>4 min</span></header><div class="l"><strong>REVIEW SPRINT 4</strong><br>9 of 11 done<br>2 checks stale</div><footer>Conductor</footer></article></div>
+<div class="act"><button>Allow once</button><button>Always allow on this branch</button><button>Send it back</button></div>
+<section class="st"><h2>On the stove</h2><ul><li><b>Builder</b><span>Codex</span><em>Cache 7 days of tides</em><i>18 min</i></li><li><b>Builder</b><span>Claude</span><em>Alert lead time</em><i>6 min</i></li><li><b>Reviewer</b><span>OpenCode</span><em>Map loader</em><i>11 min</i></li><li><b>Tester</b><span>agy</span><em>Units and rounding</em><i>2 min</i></li></ul></section>
+<div class="sp"><span><b>14</b>sent out today</span><span><b>2</b>came back from review</span><span><b>1</b>station off: quarry is asleep</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

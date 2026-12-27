@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>07 Centre Court</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;125,800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#2E7D5B;font-family:Archivo,sans-serif;color:#fff;position:relative;overflow:hidden}
+.ct{position:absolute;left:40px;top:40px;width:930px;height:820px;background:#2458A6;border:6px solid #fff;display:grid;grid-template-columns:1fr 1fr}.ct:before{content:"";z-index:1;pointer-events:none;position:absolute;left:0;right:0;top:92px;bottom:92px;border-top:5px solid #fff;border-bottom:5px solid #fff}
+.ct button{position:relative;padding:130px 36px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:18px}.ct button+button{background:#B34D23;text-align:right;align-items:flex-end}
+.n{font-size:150px;line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em}.u{font-size:28px;font-weight:700}.y{font-size:20px;line-height:1.4;max-width:290px;font-weight:500}
+.net{position:absolute;left:50%;top:-22px;bottom:-22px;width:8px;margin-left:-4px;background:#fff}.net h1{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:640px;margin:0;background:#fff;color:#122B52;text-align:center;padding:18px 24px;font-size:27px;line-height:1.2;font-weight:700;border-radius:4px}
+.net span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#122B52;padding:14px 26px;border-radius:4px;font-size:18px;font-weight:600}
+.ph{position:absolute;left:1020px;top:28px;width:390px;height:844px;border-radius:44px;background:#2E7D5B;border:10px solid #0F2A20;overflow:hidden;display:grid;grid-template-rows:1fr 178px 1fr}.ph button{text-align:left;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:#2458A6}.ph button.o{background:#B34D23;justify-content:flex-start}.ph .n{font-size:104px}.ph .u{font-size:22px}.ph .y{font-size:17px}
+.ph div{background:#fff;color:#122B52;padding:20px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px}.ph h2{margin:0;font-size:23px;line-height:1.2;font-weight:700}.ph small{font-size:16px}
+</style>
+</helmet>
+<div class="r"><div class="ct"><button><span class="n">24</span><span class="u">hours</span><span class="y">Never misleading. The screen is blank after one day with no signal.</span></button><button><span class="n">72</span><span class="u">hours</span><span class="y">Safer on a long trip. We must show the age of the data.</span></button><div class="net"><h1>Harbor: how long do we keep old tide data?</h1><span>Question 2 of 5. Reviewer prefers 72. Builder has no view.</span></div></div>
+<div class="ph"><button><span class="y">Never misleading. Blank after one day with no signal.</span><span class="u">hours</span><span class="n">24</span></button><div><h2>How long do we keep old tide data?</h2><small>Harbor, 2 of 5. Tap a side.</small></div><button class="o"><span class="n">72</span><span class="u">hours</span><span class="y">Safer on a long trip. Show the age of the data.</span></button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

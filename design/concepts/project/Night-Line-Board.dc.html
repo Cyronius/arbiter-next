@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>21 Night Line Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.r{width:1440px;height:900px;background:#0E1D3F;color:#fff;font-family:Overpass,sans-serif;overflow:hidden;padding:26px 28px;position:relative}
+.t{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;padding-bottom:22px}.t b{font-size:24px;font-weight:800}
+.hd,.l{display:grid;grid-template-columns:118px repeat(7,1fr);position:relative}.hd{height:50px;font-size:19px;font-weight:700}.hd div{text-align:center}.hd span{display:block;font-weight:400;font-size:15px;color:#B9C6EC}.hd .full{color:#FFD84A}
+.l{height:179px;align-items:center}.l:before{content:"";position:absolute;left:284px;right:0;height:14px;background:var(--c);border-radius:7px;top:82px}.l:after{content:"";position:absolute;left:118px;width:166px;height:0;top:86px;border-top:6px dotted var(--c)}
+h2{font-size:21px;margin:0;font-weight:800}.x{display:grid;gap:8px;padding:0 7px;position:relative;z-index:1;justify-items:center}.x i{width:18px;height:18px;border-radius:50%;background:#0E1D3F;border:4px solid #F4F7FF}
+.c{width:100%;background:#F4F7FF;color:#0E1D3F;border-radius:8px;padding:11px 12px 9px;text-align:left;min-height:62px}.c b{display:block;font-size:17px;font-weight:700;line-height:1.2}.c span{font-size:15px;line-height:1.25;display:block}
+.c.y{background:#FFD84A;outline:4px solid #0E1D3F}.c.d{background:var(--c);color:#0B1530;outline:4px solid #0E1D3F}.l:first-of-type .c.d{color:#0B1530}.c.i{background:#0E1D3F;color:#fff;border:2px solid var(--c);min-height:48px}
+.v{position:absolute;left:1047px;width:187px;top:132px;bottom:26px;border:3px solid #FFD84A;border-radius:18px}
+</style>
+</helmet>
+<div class="r"><div class="t"><b>Arbiter</b><span>3 stops need you. Building is full, so nothing new starts there.</span></div><div class="v"></div><div class="hd"><div></div><div class="">Ideas<span>Not planned</span></div><div class="">Ready<span>3 of 5</span></div><div class="full">Building<span>4 of 4</span></div><div class="">Review<span>2 of 3</span></div><div class="">Testing<span>2 of 3</span></div><div class="">Your call<span>2 wait</span></div><div class="">Done<span>This week</span></div></div><div class="l" style="--c:#F0433A"><h2>Harbor</h2><div class="x"><button class="c i"><b>Shared trips</b></button></div><div class="x"><button class="c"><b>Harbor photos</b><span>Next for Codex</span></button></div><div class="x"><button class="c y"><b>Tide store</b><span>May it force a push?</span></button><button class="c"><b>Age label</b><span>Claude, moss</span></button></div><div class="x"><button class="c"><b>Map loader</b><span>OpenCode, pebble</span></button></div><div class="x"><button class="c"><b>Units</b><span>agy, quarry</span></button></div><div class="x"><button class="c y"><b>Tide alert</b><span>Merge it?</span></button></div><div class="x"><button class="c d"><b>Tide files</b><span>Merged today</span></button><button class="c d"><b>Places</b><span>Merged Tuesday</span></button></div></div><div class="l" style="--c:#3F7BFF"><h2>Lantern</h2><div class="x"><button class="c i"><b>Voice bookmarks</b></button></div><div class="x"><button class="c"><b>Dark theme</b><span>Next for Claude</span></button></div><div class="x"><button class="c"><b>Page turn</b><span>Codex, atlas</span></button></div><div class="x"><i></i></div><div class="x"><button class="c"><b>Font size</b><span>agy, moss</span></button></div><div class="x"><i></i></div><div class="x"><button class="c d"><b>Reader</b><span>Merged Monday</span></button></div></div><div class="l" style="--c:#FFB000"><h2>Kiln</h2><div class="x"><button class="c i"><b>Smaller model</b></button></div><div class="x"><i></i></div><div class="x"><i></i></div><div class="x"><button class="c"><b>Clean data</b><span>OpenCode, atlas</span></button></div><div class="x"><i></i></div><div class="x"><button class="c y"><b>Round 2</b><span>Stop or go on?</span></button></div><div class="x"><button class="c d"><b>Round 1</b><span>Closed Monday</span></button></div></div><div class="l" style="--c:#1FB36B"><h2>Tern</h2><div class="x"><button class="c i"><b>Bird calls map</b></button></div><div class="x"><button class="c"><b>Label 200 clips</b><span>Next for agy</span></button></div><div class="x"><button class="c"><b>Call model</b><span>Claude, atlas</span></button></div><div class="x"><i></i></div><div class="x"><i></i></div><div class="x"><i></i></div><div class="x"><i></i></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
