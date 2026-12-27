@@ -236,6 +236,7 @@ button.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}but
   main .find .pop{left:12px}[data-theme] .panel{inset:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-dialog:not(:has([value=Location]:checked)) .for-place { display: none; }
 .rows .cell { align-content: start; }
 [data-theme=night-line] .rows .cell { align-content: center; }
+.bar .state{margin-left:auto;font-size:15px}
+.folders{max-height:min(380px,42vh);overflow:auto;scrollbar-width:thin}.folders .check b{overflow-wrap:anywhere}.folders .check span{margin-left:auto;padding-right:8px;white-space:nowrap}.folders input:disabled~*{opacity:.6}

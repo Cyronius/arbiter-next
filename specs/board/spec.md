@@ -1,6 +1,6 @@
 # Board
 
-Home repo: next-gen-arbiter. Code: `web/`. The board uses sample data in the browser until the ledger exists.
+Home repo: next-gen-arbiter. Code: `web/` and the shared rules in `core/`. The data comes from the server (`specs/ledger/spec.md`). `npm run demo` starts the board with invented data and saves nothing.
 
 ### BOARD-LANES: Lanes are configurable
 **Applies to:** next-gen-arbiter
@@ -159,7 +159,7 @@ The user shall be able to see each machine with its number of sessions, CPU, GPU
 **Applies to:** next-gen-arbiter
 **Verification:** test
 
-The user shall be able to switch each board between a board view and a list view. The board view shows lanes only, or lanes with one row for each project, agent or machine. The list view shows the same cards by last change, or in groups by project, agent, machine, lane or status. The choice of board or list, and the grouping, shall stay on the machine and shall not be board data.
+The user shall be able to switch each board between a board view and a list view. The board view shows lanes only, or lanes with one row for each project, agent or machine. The list view shows the same cards by last change, or in groups by project, agent, machine, lane or status. The choice of board or list, and the grouping, shall stay in the browser and shall not be board data.
 
 **Acceptance criteria:**
 - The recent list shows the card with the last change first.
