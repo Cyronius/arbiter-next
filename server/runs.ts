@@ -17,18 +17,17 @@ import type { App } from './app.ts';
 import { Holder } from './holder.ts';
 
 const git = async (folder: string, ...args: string[]) => (await promisify(execFile)('git', ['-C', folder, ...args], { windowsHide: true, timeout: 15000, maxBuffer: 2 ** 24 })).stdout.trimEnd();
-const REST = 10 * 60000;
 interface Live { adapter: Adapter; at: number; busy: Promise<void>; last: string; error: string; rest?: ReturnType<typeof setTimeout>; stopping?: boolean }
 interface Line { kind: string; time: number; text: string; end: number }
 
 export class Runs {
-  app: App; folder: string; holder: Holder; port = 0;
+  app: App; folder: string; holder: Holder; port = 0; restAfter: number;
   #live = new Map<string, Live>();
   #secret: string;
   #limits: Partial<Record<Vendor, Window[]>>;
 
-  constructor(app: App, folder: string) {
-    this.app = app; this.folder = folder; this.holder = new Holder(folder);
+  constructor(app: App, folder: string, restAfter = 10 * 60000) {
+    this.app = app; this.restAfter = restAfter; this.folder = folder; this.holder = new Holder(folder);
     this.#secret = app.ledger.local('secret', randomBytes(32).toString('hex')); this.#limits = app.ledger.local('limits', {});
     mkdirSync(path.join(folder, 'logs'), { recursive: true });
     this.holder.onNews = async id => { await this.#pump(id); this.#check(id); };
@@ -276,7 +275,7 @@ Another agent can take over this card at any time and without notice. It sees on
   // An idle process only uses memory. The session comes back when the user writes.
   #rest(id: string, live: Live) {
     clearTimeout(live.rest);
-    live.rest = setTimeout(() => { if (M.find(this.#ledger.state.runs, id)?.state !== 'working' && this.holder.alive.has(id)) this.holder.send({ do: 'end', id }); }, REST);
+    live.rest = setTimeout(() => { if (M.find(this.#ledger.state.runs, id)?.state !== 'working' && this.holder.alive.has(id)) this.holder.send({ do: 'end', id }); }, this.restAfter);
     live.rest.unref();
   }
   #ended(id: string, live: Live, code: string) {

@@ -96,6 +96,16 @@ test('a process that ends without notice asks the user', async () => {
   expect(kept('agent').at(-1)!.text).toBe('heard: Continue.');
 });
 
+// Traces: RUN-REST
+test('an idle process closes, and the next message opens the same session', async () => {
+  app.runs!.restAfter = 50;
+  await start('hello'); await until(() => M()!.state === 'idle'); await until(() => !app.runs!.holder.alive.size);
+  expect([M()!.state, need()!.kind]).toEqual(['idle', 'turn']);
+  await app.ask('run.say', { card, text: 'again' });
+  await until(() => kept('agent').some(e => e.text === 'heard: again'));
+  expect(readFileSync(app.runs!.log(M()!.id), 'utf8')).toContain('"--resume","session-1"');
+});
+
 // Traces: RUN-QUESTION
 test('questions wait in order, and a typed answer goes back to the agent', async () => {
   await start('QUESTION'); await until(() => need()?.next && M()!.state === 'idle');

@@ -25,6 +25,16 @@ An agent process shall continue when the Arbiter server stops, and the server sh
 - Steps that the agent did while the server was off are in the record one time.
 - A run whose process is gone becomes “failed” and asks the user what to do.
 
+### RUN-REST: An idle session uses no memory
+**Applies to:** next-gen-arbiter
+**Verification:** test
+
+When a turn is over for 10 minutes, Arbiter shall close the process of the agent. This is not a limit on sessions.
+
+**Acceptance criteria:**
+- The run stays “idle”, and its place in the inbox does not change.
+- The next message opens the same session again.
+
 ### RUN-QUESTION: Questions and permissions reach the inbox
 **Applies to:** next-gen-arbiter
 **Verification:** test
@@ -66,6 +76,7 @@ The user shall hand a card to another agent. Code builds the text for the new ag
 - The text holds the requirement, each user message, each answered question with its answer, each decision with its reason, each failed approach with its cause, and the last state.
 - When the old agent stopped without notice, the text holds its steps after the last note, and tells the new agent to write the missing notes first.
 - An open question goes to the new agent.
+- The text tells the new agent to do the rest of the requirement now, because an old note can say “wait for the user”.
 
 ### RUN-HANDOFF-LIVE: Nothing is lost between real agents
 **Applies to:** next-gen-arbiter

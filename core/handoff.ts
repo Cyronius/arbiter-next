@@ -36,5 +36,5 @@ export function handoff({ from, card, entries, tail, changes, log, clean }: Hand
     + list('Commands that failed', wrong)
     + (clean && said ? `## Last message from ${VENDORS[from]}\n${cut(said.text, 3000)}\n\n` : '')
     + (steps.length ? `## After the last note\n${clean ? 'These steps have no note.' : `${VENDORS[from]} stopped without notice, so this work has no note.`} Look at the files, then save the missing decisions and failed approaches with the note tool before you go on.\n${steps.slice(-40).map(t => `- ${t.kind === 'tool' ? `${t.name}: ${cut(t.text, 300)}${t.ok === false ? ' (failed)' : ''}` : `${t.kind === 'you' ? 'User' : VENDORS[from]}: ${cut(t.text, 1200)}`}`).join('\n')}\n\n` : '')
-    + `The full log of the earlier session is at ${log}. Read it only if something is missing here.\n\nCheck the state of the files first. Then continue with the next step.`;
+    + `The full log of the earlier session is at ${log}. Read it only if something is missing here.\n\nCheck the state of the files first. Then do the rest of the requirement now. The user gave you this card so that the work goes on, so a note above that waits for the user to say “go” is out of date. Wait only for a question that has no answer.`;
 }

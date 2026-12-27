@@ -7,7 +7,7 @@ import * as M from '../../core/model.ts';
 import type { Card, Need, Run, Vendor } from '../../core/model.ts';
 import { Field, Options } from './fields.tsx';
 import { ago, machineName, openPanel, plural, project, since } from './look.tsx';
-import { act, loadFeed, now, say, set } from './store.ts';
+import { act, dropFeed, loadFeed, now, say } from './store.ts';
 
 export async function answer(c: Card, how: { option?: number; text?: string }) {
   if (await act('card.answer', { id: c.id, ...how })) say(`${c.title}: ${M.find(now().state.cards, c.id)?.info || 'answered'}.`);
@@ -71,7 +71,7 @@ function Choose({ c, old, close }: { c: Card; old?: Run; close?: () => void }) {
 const STATES = { working: 'works', idle: 'waits for your next message', stopped: 'is stopped', failed: 'stopped with an error' };
 export function Session({ c }: { c: Card }) {
   const { state, machine, feed, demo } = now(), runs = state.runs.filter(r => r.card === c.id), run = runs.at(-1), [text, setText] = useState(''), [over, setOver] = useState(false), [busy, setBusy] = useState(false);
-  useEffect(() => { loadFeed(c.id); return () => { if (now().feed?.card === c.id) set({ feed: null }); }; }, [c.id]);
+  useEffect(() => { loadFeed(c.id); return () => dropFeed(c.id); }, [c.id]);
   if (demo) return null;
   if (!run) return <section className="session"><h2>Start an agent</h2><Choose c={c} /></section>;
   const here = run.machine === machine.id, own = feed?.card === c.id ? feed : null, open = M.isOpen(run);

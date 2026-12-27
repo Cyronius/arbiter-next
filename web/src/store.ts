@@ -80,8 +80,10 @@ const feedOf = (w: Window, card: string, more: Partial<Feed>, first = false): Pa
   const [a, b] = first ? [more, f] : [f, more], entries = new Map([...a.entries ?? [], ...b.entries ?? []].map(e => [e.id, e]));
   return { feed: { card, items: merge([...a.items ?? [], ...b.items ?? []]), entries: [...entries.values()] } };
 };
+export const dropFeed = (card: string) => { if (win.feed?.card === card) win = { ...win, feed: null }; };
 export async function loadFeed(card: string) {
-  if (win.feed?.card !== card) set({ feed: { card, items: [], entries: [] } });
+  // React calls this while it draws, so an empty feed must not draw again.
+  if (win.feed?.card !== card) win = { ...win, feed: { card, items: [], entries: [] } };
   const r = await fetch('/api/card?card=' + encodeURIComponent(card)).then(r => r.ok ? r.json() : null).catch(() => null);
   // Steps that arrive while this loads stay after the older ones.
   if (r) set(w => feedOf(w, card, r, true));
