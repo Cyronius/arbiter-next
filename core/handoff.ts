@@ -22,13 +22,13 @@ export function handoff({ from, card, entries, tail, changes, log, clean }: Hand
   // The last message has its own part in the text.
   const steps = clean ? tail.filter(t => t.kind !== 'agent' || t.text !== said?.text) : tail;
   const wrong = unique(of('command').filter(e => e.exit).map(e => `\`${cut(e.text, 200)}\` ended with code ${e.exit}`)).slice(-8);
-  return `You take over this card from ${VENDORS[from]}. This is the record of the work until now. The files are in the state that ${VENDORS[from]} left.\n\n`
+  return `You take over this card from ${VENDORS[from]}. This is the record of the work until now. The files are in the state that ${VENDORS[from]} left. The record is newer than the requirement, so follow the record where they do not agree.\n\n`
     + `# ${card.title}\n${card.spec || 'No requirement is written.'}\n\n`
     + list('What the user said, oldest first', of('you').map(e => e.text))
     + list('Questions that the user already answered. Do not ask them again', answers.map(a => `${a.why}\nAnswer: ${a.text}`))
     + list('Questions with no answer yet', open.map(q => q.text))
     + list('Decisions. Keep them, unless the user changes them', of('decision').map(e => why(e, 'Reason')))
-    + list('Approaches that failed. Do not try them again', of('failed').map(e => why(e, 'Cause')))
+    + list('Approaches that failed. Do not try them again, also when the requirement names them, unless you know that the cause is gone', of('failed').map(e => why(e, 'Cause')))
     + list('Facts', of('fact').map(e => why(e, 'Note')))
     + (state ? `## Last known state\nDone: ${state.text}\nNext: ${state.why}\n\n` : '')
     + list('Changed files', unique(of('file').map(e => e.text)))

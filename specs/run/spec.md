@@ -76,6 +76,7 @@ The user shall hand a card to another agent. Code builds the text for the new ag
 - The text holds the requirement, each user message, each answered question with its answer, each decision with its reason, each failed approach with its cause, and the last state.
 - When the old agent stopped without notice, the text holds its steps after the last note, and tells the new agent to write the missing notes first.
 - An open question goes to the new agent.
+- The text says that the record is newer than the requirement, because a requirement can name an approach that failed.
 - The text tells the new agent to do the rest of the requirement now, because an old note can say “wait for the user”.
 
 ### RUN-HANDOFF-LIVE: Nothing is lost between real agents

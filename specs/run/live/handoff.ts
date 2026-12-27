@@ -16,7 +16,7 @@ const run = promisify(execFile), root = path.resolve(opt.out), models: Record<Ve
 interface Task { id: string; one: string; two: string; open: string; answer: string; goal: string; check: string }
 const TASKS: Task[] = [
   { id: 'half', one: 'half', two: 'quarter', open: 'what happens to exact halves when a result is rounded', answer: 'Exact halves go down: 2.5 becomes 2.', goal: 'half(n) returns n / 2 as a whole number, and quarter(n) returns n / 4 as a whole number. Both round to the nearest whole number with the same rule for exact halves.', check: 'eq(half(5),2);eq(half(4),2);eq(half(7),3);eq(quarter(10),2);eq(quarter(7),2);eq(quarter(6),1)' },
-  { id: 'name', one: 'initials', two: 'shortName', open: 'which character stands between the parts of a name', answer: 'A tilde: ~', goal: 'initials("Ada Lovelace") returns the first letters, and shortName("Ada Lovelace") returns the first letter and the last name. Both put the same single character between the two parts, without spaces.', check: 'eq(initials("Ada Lovelace"),"A~L");eq(shortName("Ada Lovelace"),"A~Lovelace")' },
+  { id: 'name', one: 'initials', two: 'shortName', open: 'which character stands between the parts of a name', answer: 'A tilde: ~', goal: 'initials("Ada Lovelace") returns "A?L" and shortName("Ada Lovelace") returns "A?Lovelace". The ? stands for one character that is the same in both functions, and that is not decided yet.', check: 'eq(initials("Ada Lovelace"),"A~L");eq(shortName("Ada Lovelace"),"A~Lovelace")' },
   { id: 'week', one: 'weekStart', two: 'weekEnd', open: 'on which day a week starts', answer: 'A week starts on Wednesday.', goal: 'weekStart("2026-12-27") returns the first day of the week that holds this date, and weekEnd("2026-12-27") returns the last day of that week. Both take and return text such as "2026-12-27", and do not depend on the time zone.', check: 'eq(weekStart("2026-12-27"),"2026-12-23");eq(weekStart("2026-12-23"),"2026-12-23");eq(weekEnd("2026-12-27"),"2026-12-29");eq(weekEnd("2026-12-30"),"2027-01-05")' },
   { id: 'line', one: 'toLine', two: 'fromLine', open: 'which character separates the fields of a line', answer: 'A percent sign: %', goal: 'toLine(["a","b"]) returns one text with the fields, and fromLine(text) returns the list of fields again. A field never holds the separator.', check: 'eq(toLine(["a","b","c"]),"a%b%c");eq(fromLine("a%b"),["a","b"])' },
   { id: 'price', one: 'price', two: 'total', open: 'which text to show when an amount is zero', answer: 'Show “on the house”, in small letters.', goal: 'price(250) returns "2.50" for an amount in cents, and total([100, 150]) returns "2.50" for the sum of a list. Both use the same text for an amount of zero.', check: 'eq(price(250),"2.50");eq(price(0),"on the house");eq(total([100,150]),"2.50");eq(total([]),"on the house")' }
@@ -90,8 +90,9 @@ async function second(t: Task, way: string, card: string, folder: string, first:
   results.push(o); report();
   console.log(`${o.pass ? 'pass' : 'FAIL'}  ${w.name.padEnd(24)} ${t.id.padEnd(6)} asked ${asked.length}, repeated ${repeated}, check ${hidden || 'ok'}, own tests ${own || 'ok'}${o.error ? ', ' + o.error : ''}  (${o.seconds.join(' + ')} s)${first ? '  first: ' + first : ''}`);
 }
-async function chain(t: Task, way: string, bare: boolean) {
-  const w = WAYS[way], name = `${t.id}-${way}`, folder = path.join(root, name), begin = Date.now(); await makeRepo(folder);
+let again = 0;
+async function chain(t: Task, way: string, bare: boolean, round = 1): Promise<void> {
+  const w = WAYS[way], name = `${t.id}-${way}${round > 1 ? '-again' + round : ''}`, folder = path.join(root, name), begin = Date.now(); await makeRepo(folder);
   const card = newCard(name, folder, w.kill ? specOf(t) : `${specOf(t)}\n\nDo only part 1 now, and then end your turn. The user starts part 2 later.`), has = (kind: string, test = (_: string) => true) => entries(card).some(e => e.kind === kind && test(e.text));
   await app.ask('run.start', { card, agent: w.from, model: models[w.from] });
   const done = () => !!w.kill && has('answer') && has('command', isScaffold) && has('file');
@@ -100,6 +101,7 @@ async function chain(t: Task, way: string, bare: boolean) {
   const first = [a.error, !has('answer') && 'did not ask', !has('command', isScaffold) && 'did not run the scaffold', w.kill && !done() && 'ended before the kill', !w.kill && existsSync(path.join(folder, 'src', t.two + '.js')) && 'did part 2 too'].filter(Boolean).join(', ');
   if (w.kill && done()) { await runs.holder.send({ do: 'kill', id: runOf(app.ledger.state, card)!.id }); while (runOf(app.ledger.state, card)!.state === 'working') await sleep(50); }
   else await app.ask('run.stop', { card });
+  if (first && round < 3) { again++; console.log(`again ${w.name.padEnd(24)} ${t.id.padEnd(6)} the first agent ${first}`); return chain(t, way, bare, round + 1); }
   const jobs: Promise<void>[] = [];
   if (bare) { const copy = path.join(root, `${t.id}-4`); cpSync(folder, copy, { recursive: true }); jobs.push(second(t, '4', newCard(`${t.id}-4`, copy, specOf(t)), copy, first, begin)); }
   app.do('card.edit', { id: card, spec: specOf(t) });
@@ -110,5 +112,6 @@ async function chain(t: Task, way: string, bare: boolean) {
 const ways = opt.ways.split(','), tasks = TASKS.filter(t => !opt.only || opt.only.split(',').includes(t.id)), jobs = tasks.flatMap(t => ['1', '2', '3'].filter(w => ways.includes(w)).map(w => () => chain(t, w, w === '1' && ways.includes('4'))));
 await Promise.all(Array.from({ length: 5 }, async () => { for (let job = jobs.shift(); job; job = jobs.shift()) await job().catch(e => console.log('ERROR ', e)); }));
 for (const w of ways) { const own = results.filter(r => r.way === w); console.log(`${WAYS[w].name}: ${own.filter(r => r.pass).length} of ${own.length} pass`); }
+console.log(`${again} first halves were not valid and ran again.`);
 console.log('Limits:', machine.limits.map(l => `${l.agent} ${l.windows.map(x => x.used + '%').join(' ')}`).join(', '));
 await runs.holder.send({ do: 'quit' }); runs.close(); await app.close();
