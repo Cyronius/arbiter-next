@@ -138,6 +138,16 @@ test('an open question goes to the next agent', async () => {
   expect(readFileSync(app.runs!.log(M()!.id), 'utf8')).toContain('Questions with no answer yet');
 });
 
+test('only a session that ended in the middle of its turn is without notice', async () => {
+  await start('hello'); await until(() => M()!.state === 'idle');
+  await app.ask('run.stop', { card });
+  expect(await app.runs!.handoff(card)).not.toContain('stopped without notice');
+  await app.ask('run.say', { card, text: 'PERMISSION' }); await until(() => kept('command').length);
+  await app.ask('run.stop', { card });
+  const text = await app.runs!.handoff(card);
+  expect(text).toContain('Claude stopped without notice'); expect(text).toContain('Bash: while you were away');
+});
+
 // Traces: RUN-TOOLS
 test('the tools accept only the token of a run', async () => {
   await start('hello'); await until(() => M()!.state === 'idle');

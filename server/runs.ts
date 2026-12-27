@@ -76,9 +76,8 @@ export class Runs {
     if (!existsSync(home)) throw new Error(`The folder ${home} does not exist.`);
     if (!program(agent)) throw new Error(`The command “${agent}” is not installed on this machine.`);
     if (old && !over && (old.state === 'working' || old.state === 'idle')) throw new Error('This card already has a session.');
-    const clean = old?.state === 'idle';
     if (over && old) await this.#stop(old);
-    const first = over && old ? await this.handoff(id, clean) : '';
+    const first = over && old ? await this.handoff(id) : '';
     const place = over && old ? { folder: old.folder, branch: old.branch } : branch ? await this.#branch(home, card) : { folder: home, branch: '' };
     const run: Run = { id: M.newId(card.title), card: id, agent, machine: this.#ledger.machine, ...place, model: model.trim(), session: '', state: 'working', error: '', started: Date.now(), at: Date.now(), pos: Date.now() };
     this.app.change(state => {
@@ -299,11 +298,13 @@ Another agent can take over this card at any time and without notice. It sees on
       });
     });
   }
-  async handoff(id: string, clean = M.runOf(this.#ledger.state, id)?.state === 'idle') {
+  async handoff(id: string) {
     const card = M.by(this.#ledger.state.cards, id), run = M.runOf(this.#ledger.state, id); if (!run) throw new Error('This card has no session yet.');
     const feed = merge((await this.feed(id)).filter(i => i.run === run.id)), noted = feed.findLastIndex(i => i.kind === 'tool' && /^arbiter (note|state)$/.test(i.name ?? ''));
+    // The last message of a turn is recorded only when the turn ends, so a session that you stop later is still complete.
+    const entries = this.#ledger.entries(id), last = feed.findLast(i => i.kind !== 'arbiter' && i.kind !== 'end'), clean = last?.kind === 'agent' && entries.findLast(e => e.kind === 'agent' && e.run === run.id)?.text === last.text.slice(0, 8000);
     const changes = await git(run.folder, 'status', '--short').catch(() => '');
-    return handoff({ from: run.agent, card, entries: this.#ledger.entries(id), tail: feed.slice(noted + 1).filter(i => i.kind !== 'arbiter' && i.kind !== 'end' && !i.name?.startsWith('arbiter ')), changes, log: this.log(run.id), clean });
+    return handoff({ from: run.agent, card, entries, tail: feed.slice(noted + 1).filter(i => i.kind !== 'arbiter' && i.kind !== 'end' && !i.name?.startsWith('arbiter ')), changes, log: this.log(run.id), clean });
   }
   close() { this.holder.close(); }
 }
