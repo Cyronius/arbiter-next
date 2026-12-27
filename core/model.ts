@@ -9,14 +9,22 @@ export interface Board { id: string; name: string; group: string; lanes: Lane[];
 // A project has its own folder on each machine.
 export interface Project { id: string; name: string; board: string; color: number; folders: Record<string, string>; pos: number }
 export interface Answer { label: string; to?: Kind; info?: string }
-export interface Need { ask: string; at: number; options: Answer[] }
+// A need of a running agent names its run. next holds more needs of the same card.
+export interface Need { ask: string; at: number; options: Answer[]; kind?: 'question' | 'permission' | 'turn'; run?: string; request?: string; detail?: string; next?: Need[] }
 export interface Card {
   id: string; project: string; lane: string; title: string; who: string; machine: string; info: string;
   need: Need | null; spec: string; checks: Partial<Record<Check, boolean>>; path: string[]; at: number; pos: number;
 }
-export interface Lists { boards: Board[]; projects: Project[]; cards: Card[] }
+// One vendor session on a card. A card can have several, one after the other.
+export interface Run {
+  id: string; card: string; agent: Vendor; machine: string; folder: string; branch: string; model: string; session: string;
+  state: 'working' | 'idle' | 'stopped' | 'failed'; error: string; started: number; at: number; pos: number;
+}
+export type Vendor = 'claude' | 'codex';
+export const VENDORS: Record<Vendor, string> = { claude: 'Claude', codex: 'Codex' };
+export interface Lists { boards: Board[]; projects: Project[]; cards: Card[]; runs: Run[] }
 export interface State extends Lists { trash: Lists }
-export const emptyState = (): State => ({ boards: [], projects: [], cards: [], trash: { boards: [], projects: [], cards: [] } });
+export const emptyState = (): State => ({ boards: [], projects: [], cards: [], runs: [], trash: { boards: [], projects: [], cards: [], runs: [] } });
 
 export type List = 'allow' | 'ask' | 'never';
 export type RuleKind = 'Command' | 'Location' | 'Action';
@@ -101,8 +109,12 @@ export function activeCards(s: Lists) {
   return s.cards.filter(c => c.need || ACTIVE.includes(laneOf(s, c).kind)).sort((a, b) => at(a) === at(b) ? 0 : at(a) - at(b));
 }
 
-// The agent of each session on a machine, with the sessions that Arbiter did not start. A card that waits for the user has no session.
-export const sessionsOn = (s: Lists, m: { id: string; others: Session[] }, agents: string[]) => [...activeCards(s).filter(c => c.machine === m.id && !c.need && agents.includes(c.who)), ...m.others].map(x => x.who);
+export const runOf = (s: Lists, cardId: string) => s.runs.findLast(r => r.card === cardId);
+export const isOpen = (r?: Run) => r?.state === 'working' || r?.state === 'idle';
+// The agent of each session on a machine, with the sessions that Arbiter did not start. A sample card has an agent but no run.
+export const sessionsOn = (s: Lists, m: { id: string; others: Session[] }, agents: string[]) => [
+  ...s.runs.filter(r => r.machine === m.id && isOpen(r)).map(r => VENDORS[r.agent]),
+  ...activeCards(s).filter(c => c.machine === m.id && !c.need && agents.includes(c.who) && !runOf(s, c.id)).map(c => c.who), ...m.others.map(x => x.who)];
 
 export const recent = (cards: Card[]) => [...cards].sort((a, b) => b.at - a.at);
 // Choices in one group add cards. Choices in different groups narrow the result.
@@ -118,13 +130,23 @@ export function pick(cards: Card[], { filter = {}, query = '', key, text }: { fi
   });
 }
 
-export function answer(s: Lists, cardId: string, index: number) {
-  const c = by(s.cards, cardId), o = c.need?.options[index];
-  if (!c.need || !o) throw new Error('This question is already answered.');
-  c.path.push(`You answered “${o.label}” to “${c.need.ask}”`);
-  c.need = null; c.at = Date.now();
-  if (o.info) c.info = o.info;
-  const to = o.to && boardOf(s, c).lanes.find(l => l.kind === o.to);
+const needsOf = (c: Card): Need[] => { if (!c.need) return []; const { next = [], ...head } = c.need; return [head, ...next]; };
+const queued = ([first, ...rest]: Need[]): Need | null => first ? { ...first, ...rest.length && { next: rest } } : null;
+export function addNeed(c: Card, need: Need) {
+  if (need.request && needsOf(c).some(n => n.run === need.run && n.request === need.request)) return;
+  c.at = Date.now();
+  c.need = queued([...needsOf(c), need]);
+}
+export function dropNeeds(c: Card, test: (n: Need) => boolean) { c.need = queued(needsOf(c).filter(n => !test(n))); }
+// An open question goes with the card to the next agent.
+export function passNeeds(c: Card, run: string) { c.need = queued(needsOf(c).map(n => n.run ? { ...n, run } : n)); }
+export function answer(s: Lists, cardId: string, { option, text }: { option?: number; text?: string }) {
+  const c = by(s.cards, cardId), need = c.need, o = option === undefined ? undefined : need?.options[option], said = o?.label ?? text?.trim();
+  if (!need || !said) throw new Error('This question is already answered.');
+  if (need.kind !== 'turn') c.path.push(`You answered “${said}” to “${need.ask}”`);
+  c.need = queued(need.next ?? []); c.at = Date.now();
+  if (o?.info) c.info = o.info;
+  const to = o?.to && boardOf(s, c).lanes.find(l => l.kind === o.to);
   if (to) moveCard(s, cardId, to.id, { override: true });
 }
 

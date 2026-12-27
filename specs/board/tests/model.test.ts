@@ -57,9 +57,9 @@ test('a board copied from another board does not share its lanes', () => {
 // Traces: BOARD-INBOX
 test('the inbox holds questions from every board, oldest first, and an answer removes one', () => {
   expect(M.waiting(s).map(c => c.id)).toEqual(['low-tide-first-light', 'harbor-tide-store', 'clinic-forms-consent-page', 'kiln-round-2', 'harbor-tide-alert']);
-  M.answer(s, 'harbor-tide-alert', 0);
+  M.answer(s, 'harbor-tide-alert', { option: 0 });
   expect(card('harbor-tide-alert').lane).toBe('done');
-  M.answer(s, 'harbor-tide-store', 0);
+  M.answer(s, 'harbor-tide-store', { option: 0 });
   expect(card('harbor-tide-store').lane).toBe('building');
   expect(M.waiting(s)).toHaveLength(3);
 });
@@ -100,7 +100,7 @@ test('active work covers every machine, and the oldest question comes first', ()
   const list = M.activeCards(s);
   expect(list.slice(0, 5).map(c => Math.round((Date.now() - c.need!.at) / 60000))).toEqual([200, 126, 65, 40, 9]);
   expect([...new Set(list.map(c => c.machine))].sort()).toEqual(['atlas', 'moss', 'pebble', 'quarry']);
-  M.answer(s, 'kiln-round-2', 0);
+  M.answer(s, 'kiln-round-2', { option: 0 });
   expect(M.activeCards(s).map(c => c.id)).not.toContain('kiln-round-2');
 });
 
@@ -137,7 +137,7 @@ test('a card that changes goes to the top of the recent list', () => {
   M.moveCard(s, 'harbor-shared-trips', 'ready');
   expect(first()).toBe('harbor-shared-trips');
   s.cards.forEach(c => { c.at -= 60000; });
-  M.answer(s, 'harbor-tide-store', 0);
+  M.answer(s, 'harbor-tide-store', { option: 0 });
   expect(first()).toBe('harbor-tide-store');
 });
 
@@ -156,7 +156,7 @@ test('choices in one group add cards, and other groups and search words narrow t
 test('a machine runs all its cards at the same time', () => {
   const atlas = sampleMachine().peers[0], count = () => M.sessionsOn(s, atlas, ['Claude', 'Codex', 'OpenCode', 'agy']).length;
   expect(count()).toBe(6);
-  M.answer(s, 'harbor-tide-store', 0);
+  M.answer(s, 'harbor-tide-store', { option: 0 });
   expect(count()).toBe(7);
 });
 

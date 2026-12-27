@@ -1,7 +1,7 @@
 // The database of this machine: rows that never change, and the state that comes from them (2026-12-27)
 import { DatabaseSync } from 'node:sqlite';
 import { apply, diff } from '../core/ledger.ts';
-import type { Row } from '../core/ledger.ts';
+import type { Entry, Row } from '../core/ledger.ts';
 import { emptyState } from '../core/model.ts';
 import type { State } from '../core/model.ts';
 
@@ -9,6 +9,7 @@ const SCHEMA = `
   PRAGMA journal_mode = WAL;
   CREATE TABLE IF NOT EXISTS events (machine TEXT NOT NULL, number INTEGER NOT NULL, time INTEGER NOT NULL, type TEXT NOT NULL, content TEXT NOT NULL, PRIMARY KEY (machine, number)) WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS local (key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
+  CREATE UNIQUE INDEX IF NOT EXISTS entries ON events (json_extract(content, '$.card'), json_extract(content, '$.id')) WHERE type = 'entry';
   CREATE TRIGGER IF NOT EXISTS events_keep BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'Rows never change'); END;
   CREATE TRIGGER IF NOT EXISTS events_stay BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT, 'Rows never change'); END;`;
 
@@ -41,6 +42,16 @@ export class Ledger {
     return (this.db.prepare('SELECT * FROM events ORDER BY time, machine, number').all() as any[]).map(r => ({ ...r, content: JSON.parse(r.content) }));
   }
   rebuild(): State { return this.rows().reduce(apply, emptyState()); }
+
+  // The same entry can arrive again after a crash, and then it is ignored.
+  addEntry(e: Entry) {
+    const time = Math.max(Date.now(), this.#time), { changes } = this.db.prepare("INSERT OR IGNORE INTO events VALUES (?, ?, ?, 'entry', ?)").run(this.machine, this.last + 1, time, JSON.stringify(e));
+    if (changes) { this.last++; this.#time = time; }
+    return changes > 0;
+  }
+  entries(card: string): Entry[] {
+    return (this.db.prepare("SELECT content FROM events WHERE type = 'entry' AND json_extract(content, '$.card') = ? ORDER BY time, machine, number").all(card) as { content: string }[]).map(r => JSON.parse(r.content));
+  }
 
   // Runs one change on a copy, then writes only the fields that are different.
   change<T extends object>(run: (s: State) => T): { result: T; rows: Row[] } {

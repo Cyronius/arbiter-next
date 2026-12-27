@@ -8,18 +8,15 @@ import { sample } from '../../core/sample.ts';
 import sheet from './app.css?inline';
 import { BoardView, openMachine } from './Board.tsx';
 import { Draft, Field, Options, Tool } from './fields.tsx';
-import { AGENTS, KIND_NAMES, Page, ago, allMachines, board, css, found, groupBy, grouped, isOpen, laneOf, lookPatch, machineName, openPanel, plural, project, since, theme, waits, whoText, $ } from './look.tsx';
+import { AGENTS, KIND_NAMES, Page, ago, allMachines, board, css, found, groupBy, grouped, infoText, isOpen, laneOf, lookPatch, machineName, openPanel, plural, project, since, theme, waits, whoText, $ } from './look.tsx';
 import type { Group, Place } from './look.tsx';
+import { Answers } from './Session.tsx';
 import { act, ask, fade, now, say, set } from './store.ts';
 import { mark, themeOf, themes } from './themes.tsx';
 import type { Theme } from './themes.tsx';
 
 export const go = (view: 'home' | 'board' | 'inbox' | 'machines' | 'config') => fade({ view, at: null, panel: null, lane: null, menu: null });
 
-export async function answer(c: Card, option: number) {
-  if (await act('card.answer', { id: c.id, option })) say(`${c.title}: ${M.find(now().state.cards, c.id)?.info || 'answered'}.`);
-}
-export const Answers = ({ c }: { c: Card }) => c.need!.options.map((o, i) => <button key={o.label} className={i ? 'btn' : 'btn main'} onClick={() => answer(c, i)}>{o.label}</button>);
 function openCard(c: Card) {
   set({ board: M.boardOf(now().state, c).id, view: 'board', panel: { type: 'card', id: c.id }, lane: c.lane });
   if (!found().cards.includes(c)) set({ ...lookPatch({ filter: {} }), query: '' });
@@ -30,7 +27,7 @@ export function Inbox() {
   return <div className="stage"><div className="scroll" id="scroll" tabIndex={-1}><div className="inbox">
     <h1>{list.length ? waits(list.length) : 'Nothing waits for you'}</h1><p>{list.length ? 'From all boards, oldest first.' : 'The agents have what they need. New questions from every board appear here.'}</p>
     {list.map(c => { const p = project(c); return <article key={c.id}><div className="proj">{mark(p.color)}{p.name}, on {M.boardOf(now().state, c).name}<time>{ago(since(c.need!.at))}</time></div><h2>{c.title}: {c.need!.ask}</h2><p>{[whoText(c), c.spec].filter(Boolean).join('. ')}</p>
-      <div className="btns"><Answers c={c} /><button className="btn" onClick={() => openCard(c)}>See the card</button></div></article>; })}
+      <Answers c={c} detail><button className="btn" onClick={() => openCard(c)}>See the card</button></Answers></article>; })}
   </div></div></div>;
 }
 
@@ -118,7 +115,7 @@ const groupFacts = (g: Group, by: string) => {
   return plural(g.cards.length, 'card');
 };
 function Job({ c, by }: { c: Card; by: string }) {
-  const p = project(c), agent = AGENTS.includes(c.who), who = by === 'agent' ? machineName(c.machine) : by === 'machine' ? agent && c.who : agent ? whoText(c) : machineName(c.machine), more = [who, c.info].filter(Boolean).join(', ');
+  const p = project(c), agent = AGENTS.includes(c.who), who = by === 'agent' ? machineName(c.machine) : by === 'machine' ? agent && c.who : agent ? whoText(c) : machineName(c.machine), more = [who, infoText(c)].filter(Boolean).join(', ');
   return <button className={c.need ? 'job waits' : 'job'} id={'w-' + c.id} onClick={() => openPanel('card', c.id)} aria-current={isOpen('card', c.id)}>{by !== 'project' && <span className="proj">{mark(p.color)}{p.name}</span>}<b>{c.title}</b><span>{laneOf(c).name}{more && `: ${more}`}</span>{c.need && <strong>{c.need.ask}</strong>}</button>;
 }
 const Meter = ({ percent }: { percent: number }) => <i className="meter" aria-hidden="true"><i style={{ width: `${Math.min(100, percent)}%` }} /></i>;

@@ -2,8 +2,10 @@
 import { useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import type { Act, ArgsOf, Result } from '../../core/actions.ts';
+import { merge } from '../../core/handoff.ts';
+import type { FeedItem } from '../../core/handoff.ts';
 import { apply } from '../../core/ledger.ts';
-import type { Row } from '../../core/ledger.ts';
+import type { Entry, Row } from '../../core/ledger.ts';
 import { find } from '../../core/model.ts';
 import type { Filter, LaneMap, Machine, State } from '../../core/model.ts';
 import { themeOf } from './themes.tsx';
@@ -11,18 +13,20 @@ import { themeOf } from './themes.tsx';
 export type Panel = { type: 'card' | 'lane'; id: string } | { type: 'project'; id: string; move?: { to: string; map: LaneMap } } | { type: 'new' | 'newcard' | 'addmachine'; id?: undefined };
 export type Dialog = { type: 'rule' | 'agent' | 'folders' } | { type: 'model'; id: string };
 export interface Look { list?: boolean; by?: string; filter?: Filter }
+// What the open card shows of its sessions.
+export interface Feed { card: string; items: FeedItem[]; entries: Entry[] }
 export interface Toast { text: string; label?: string; run?: () => void }
 export type View = 'home' | 'board' | 'inbox' | 'machines' | 'config' | 'settings';
 export interface Window {
   state: State; machine: Machine; last: number; demo: boolean; online: boolean;
   view: View; board: string; at: string | null; panel: Panel | null; lane: string | null; menu: 'look' | 'filter' | null; query: string; dialog: Dialog | null; toast: Toast | null;
-  looks: Record<string, Look>;
+  looks: Record<string, Look>; feed: Feed | null;
 }
 
 const KEY = 'arbiter-window';
 let saved: Partial<Pick<Window, 'board' | 'looks'>> = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { /* A blocked storage only loses the last view. */ }
-let win = { last: -1, online: true, view: 'board', board: '', at: null, panel: null, lane: null, menu: null, query: '', dialog: null, toast: null, looks: {}, ...saved } as unknown as Window;
+let win = { last: -1, online: true, view: 'board', board: '', at: null, panel: null, lane: null, menu: null, query: '', dialog: null, toast: null, feed: null, looks: {}, ...saved } as unknown as Window;
 const readers = new Set<() => void>(), waits = new Set<{ last: number; done: () => void }>();
 
 export const now = () => win;
@@ -71,11 +75,24 @@ function tidy(w: Window): Window {
   const list = panel?.type === 'card' ? state.cards : panel?.type === 'project' ? state.projects : panel?.type === 'lane' ? find(state.boards, board)!.lanes : null;
   return { ...w, board, panel: list && !find<{ id: string }>(list, panel!.id) ? null : panel };
 }
+const feedOf = (w: Window, card: string, more: Partial<Feed>, first = false): Partial<Window> => {
+  const f = w.feed; if (f?.card !== card) return {};
+  const [a, b] = first ? [more, f] : [f, more], entries = new Map([...a.entries ?? [], ...b.entries ?? []].map(e => [e.id, e]));
+  return { feed: { card, items: merge([...a.items ?? [], ...b.items ?? []]), entries: [...entries.values()] } };
+};
+export async function loadFeed(card: string) {
+  if (win.feed?.card !== card) set({ feed: { card, items: [], entries: [] } });
+  const r = await fetch('/api/card?card=' + encodeURIComponent(card)).then(r => r.ok ? r.json() : null).catch(() => null);
+  // Steps that arrive while this loads stay after the older ones.
+  if (r) set(w => feedOf(w, card, r, true));
+}
 export function connect() {
   const live = new EventSource('/api/live');
   live.onmessage = e => {
-    const { state, machine, rows, last, demo } = JSON.parse(e.data) as { state?: State; machine?: Machine; rows?: Row[]; last?: number; demo?: boolean };
-    if (state) return set(w => tidy({ ...w, state, machine: machine!, last: last!, demo: demo!, online: true }));
+    const { state, machine, rows, last, demo, entry, feed } = JSON.parse(e.data) as { state?: State; machine?: Machine; rows?: Row[]; last?: number; demo?: boolean; entry?: Entry; feed?: { card: string; items: FeedItem[] } };
+    if (state) { set(w => tidy({ ...w, state, machine: machine!, last: last!, demo: demo!, online: true })); if (win.feed) loadFeed(win.feed.card); return; }
+    if (entry) return set(w => ({ last: last!, ...feedOf(w, entry.card, { entries: [entry] }) }));
+    if (feed) return win.feed?.card === feed.card ? set(w => feedOf(w, feed.card, { items: feed.items })) : undefined;
     if (machine) return machine.theme === win.machine.theme ? set({ machine }) : fade({ machine });
     if (rows) (rows.some(moves) ? fade : set)(w => tidy({ ...w, state: rows.reduce(apply, w.state), last: rows.at(-1)!.number }));
   };

@@ -6,7 +6,7 @@ import type { Check, Kind, LaneMap } from '../../core/model.ts';
 import { showAll, tryMove } from './Board.tsx';
 import { Draft, Field, Options } from './fields.tsx';
 import { KIND_NAMES, Icon, board, found, plural, project, $ } from './look.tsx';
-import { Answers } from './Pages.tsx';
+import { Answers, Session } from './Session.tsx';
 import { act, ask, fade, now, say, set } from './store.ts';
 import { mark } from './themes.tsx';
 
@@ -30,9 +30,12 @@ function AddMachine() {
 
 function CardPanel({ id }: { id: string }) {
   const { state } = now(), c = M.by(state.cards, id), home = M.boardOf(state, c), lane = M.by(home.lanes, c.lane), p = project(c), next = home.lanes[home.lanes.indexOf(lane) + 1];
+  // The session below already shows the last message and a field for the next one.
+  const quiet = c.need?.kind === 'turn' && M.runOf(state, id)?.state === 'idle';
   const remove = async () => { if (await act('card.remove', { id })) say(`${c.title} is deleted.`, 'Undo', () => act('card.restore', { id })); };
   return <><div className="proj">{mark(p.color)}{p.name}</div><h1>{c.title}</h1><p>{c.spec || 'No requirement is written yet.'}</p>
-    {c.need && <div className="ask"><h2>{c.need.ask}</h2><div className="btns"><Answers c={c} /></div></div>}
+    {c.need && !quiet && <div className="ask"><h2>{c.need.ask}</h2><Answers c={c} detail /></div>}
+    <Session c={c} />
     <h2>Checks</h2><ul className="facts">{(Object.keys(M.CHECKS) as Check[]).map(k => <li key={k}>{M.CHECKS[k]}<span>{c.checks[k] === true ? 'Yes' : c.checks[k] === false ? 'No' : 'Not run'}</span></li>)}</ul>
     <Field label="Lane" id="f-move"><select id="f-move" value={c.lane} onChange={e => tryMove(id, e.target.value)}><Options list={pairs(home.lanes)} /></select></Field>
     {next && <button className="btn wide" onClick={() => tryMove(id, next.id)}>Move to {next.name}</button>}

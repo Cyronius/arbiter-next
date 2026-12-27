@@ -1,8 +1,8 @@
 // Every change that a window can ask for. The server runs these; the browser only names them (2026-12-27)
 import * as M from './model.ts';
-import type { Agent, Card, Check, Config, Kind, Lane, LaneMap, List, Machine, Rule, RuleKind, State } from './model.ts';
+import type { Agent, Check, Config, Kind, Lane, LaneMap, List, Machine, Rule, RuleKind, State, Vendor } from './model.ts';
 
-export interface Result { faults?: string[]; open?: LaneMap; id?: string; cards?: string[]; did?: string; ok?: boolean }
+export interface Result { faults?: string[]; open?: LaneMap; id?: string; cards?: string[]; did?: string; ok?: boolean; command?: string }
 const text = (v: unknown, max: number) => {
   if (typeof v !== 'string') throw new Error('This value must be text.');
   return v.trim().slice(0, max);
@@ -23,7 +23,7 @@ export const BOARD = {
     return {};
   },
   'card.move': (s: State, a: { id: string; lane: string; override?: boolean }): Result => ({ faults: M.moveCard(s, a.id, a.lane, { override: a.override === true }) }),
-  'card.answer': (s: State, a: { id: string; option: number }): Result => { M.answer(s, a.id, a.option); return {}; },
+  'card.answer': (s: State, a: { id: string; option?: number; text?: string }): Result => { M.answer(s, a.id, a); return {}; },
   'card.remove': (s: State, a: { id: string }): Result => { M.removeCard(s, a.id); return {}; },
   'card.restore': (s: State, a: { id: string }): Result => { M.restoreCard(s, a.id); return {}; },
 
@@ -78,6 +78,7 @@ export const CONFIG = {
   'config.theme': (m: Config, a: { id: string }): Result => { m.theme = text(a.id, 30); return {}; },
   'config.agent': (m: Config, a: { id: string }): Result => { m.agent = M.by(m.agents, a.id).id; return {}; },
   'agent.model': (m: Config, a: { id: string; model: string }): Result => { M.by(m.agents, a.id).model = text(a.model, 100); return {}; },
+  'agent.models': (m: Config, a: { id: string; models: string[] }): Result => { M.by(m.agents, a.id).models = a.models.map(x => text(x, 100)); return {}; },
   'agent.add': (m: Config, a: { name: string; command?: string; address?: string; key?: boolean; model?: string; models?: string[] }): Result => ({ id: M.addAgent(m, { name: a.name, command: a.command, address: a.address, key: a.key === true, model: a.model, models: a.models })?.id }),
   'agent.remove': (m: Config, a: { id: string }): Result => ({ ok: M.removeAgent(m, a.id) }),
   'agent.restore': (m: Config, a: { agent: Agent; at: number; chosen: boolean }): Result => {
@@ -97,8 +98,15 @@ export const MACHINES = {
   'machine.remove': (s: State, m: Machine, a: { id: string }): Result => ({ faults: M.removeMachine(s, m, a.id) })
 };
 
+// The server runs these with real agents (server/runs.ts).
+export interface RunActs {
+  'run.start': (a: { card: string; agent: Vendor; model?: string; branch?: boolean; handoff?: boolean }) => Result;
+  'run.say': (a: { card: string; text: string }) => Result;
+  'run.stop': (a: { card: string }) => Result;
+  'run.terminal': (a: { card: string }) => Result;
+}
+
 type Args<F> = F extends (...x: infer P) => Result ? P extends [...any[], infer A] ? A : never : never;
-type All = typeof BOARD & typeof CONFIG & typeof MACHINES;
+type All = typeof BOARD & typeof CONFIG & typeof MACHINES & RunActs;
 export type Act = keyof All;
 export type ArgsOf<K extends Act> = Args<All[K]>;
-export type { Card };

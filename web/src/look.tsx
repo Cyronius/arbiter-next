@@ -25,6 +25,8 @@ export const theme = () => themeOf(now().machine.theme);
 export const project = (c: Card, s: Lists = now().state) => M.by(s.projects, c.project);
 export const machineName = (id: string) => { const { machine } = now(); return id === machine.id ? machine.name : M.find(machine.peers, id)?.name ?? id; };
 export const whoText = (c: Card) => c.machine && AGENTS.includes(c.who) ? `${c.who}, ${machineName(c.machine)}` : c.who;
+const RUN_STATES = { working: 'Works', idle: 'Turn ended', stopped: 'Stopped', failed: 'Stopped with an error' };
+export const infoText = (c: Card, s: Lists = now().state) => { const r = M.runOf(s, c.id); return !r ? c.info : `${RUN_STATES[r.state]}, ${ago(since(r.at))}`; };
 export const isOpen = (type: string, id: string) => { const { panel } = now(); return panel?.type === type && panel.id === id; };
 export const openPanel = (type: 'card' | 'lane' | 'project', id: string) => set({ panel: { type, id } });
 
@@ -45,7 +47,7 @@ export interface Place extends Peer { here?: boolean }
 export const allMachines = (m: Machine = now().machine): Place[] => [{ ...m, awake: true, seen: 0, here: true } as Place, ...m.peers].sort((a, b) => a.name.localeCompare(b.name));
 export const laneOf = (c: Card) => M.laneOf(now().state, c);
 const asleep = (c: Card) => M.find(now().machine.peers, c.machine)?.awake === false;
-const statusOf = (c: Card) => c.need ? 'waits' : laneOf(c).kind === 'done' ? 'done' : ['idea', 'queue'].includes(laneOf(c).kind) || !AGENTS.includes(c.who) ? 'planned' : asleep(c) ? 'paused' : c.checks.tests === false ? 'fails' : 'works';
+const statusOf = (c: Card) => c.need ? 'waits' : laneOf(c).kind === 'done' ? 'done' : ['idea', 'queue'].includes(laneOf(c).kind) || !AGENTS.includes(c.who) ? 'planned' : asleep(c) ? 'paused' : (M.runOf(now().state, c.id)?.state ?? 'working') !== 'working' ? 'rests' : c.checks.tests === false ? 'fails' : 'works';
 
 interface Choice { id: string; name: string; color?: number }
 export interface Group extends Choice { cards: Card[]; loose?: boolean }
@@ -57,7 +59,7 @@ export const GROUPS: Record<string, { name: string; keep?: boolean; list: () => 
   board: { name: 'Board', list: () => now().state.boards, key: c => M.boardOf(now().state, c).id },
   stage: { name: 'Stage', list: () => (['work', 'check', 'user', 'queue', 'idea', 'done'] as Kind[]).map(k => ({ id: k, name: KIND_NAMES[k] })), key: c => laneOf(c).kind },
   lane: { name: 'Lane', list: () => board().lanes, key: c => c.lane },
-  status: { name: 'Status', list: () => [['waits', 'Waits for you'], ['fails', 'Tests fail'], ['works', 'Running'], ['paused', 'Machine asleep'], ['planned', 'Not started'], ['done', 'Done']].map(([id, name]) => ({ id, name })), key: statusOf },
+  status: { name: 'Status', list: () => [['waits', 'Waits for you'], ['fails', 'Tests fail'], ['works', 'Running'], ['paused', 'Machine asleep'], ['rests', 'Agent stopped'], ['planned', 'Not started'], ['done', 'Done']].map(([id, name]) => ({ id, name })), key: statusOf },
   recent: { name: 'Recent', list: () => [{ id: 'all', name: 'Recent changes' }], key: () => 'all' }
 };
 export function grouped(kind: string, cards: Card[], keep = false): Group[] {
@@ -72,7 +74,7 @@ export const lookPatch = (patch: Look) => ({ looks: { ...now().looks, [lookKey()
 export const filters = () => now().view === 'home' ? ['machine', 'agent', 'project', 'board', 'stage', 'status'] : ['project', 'agent', 'machine', 'lane', 'status'];
 export const isList = () => now().view === 'home' || look().list === true;
 export const groupBy = () => { const { by } = look(); return by && (by === 'recent' || filters().includes(by)) ? by : now().view === 'home' ? 'machine' : 'recent'; };
-const cardText = (c: Card) => [c.title, project(c).name, whoText(c), machineName(c.machine), laneOf(c).name, M.boardOf(now().state, c).name, c.info, c.need?.ask, c.spec].join(' ');
+const cardText = (c: Card) => [c.title, project(c).name, whoText(c), machineName(c.machine), laneOf(c).name, M.boardOf(now().state, c).name, infoText(c), c.need?.ask, c.spec].join(' ');
 export function found() {
   const { state, view, query } = now(), filter: Filter = {}, chosen = look().filter;
   // A choice can point to a project or machine that is gone.

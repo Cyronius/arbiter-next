@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import * as M from '../../core/model.ts';
 import type { Board, Card, Lists } from '../../core/model.ts';
 import { act, ask, fade, hush, now, say, set } from './store.ts';
-import { AGENTS, GROUPS, Icon, ago, board, columns, countText, css, filters, found, groupBy, grouped, isList, isOpen, laneOf, laneStyle, look, lookPatch, machineName, openPanel, plural, project, since, theme, whoText, $ } from './look.tsx';
+import { AGENTS, GROUPS, Icon, ago, board, columns, countText, css, filters, found, groupBy, grouped, infoText, isList, isOpen, laneOf, laneStyle, look, lookPatch, machineName, openPanel, plural, project, since, theme, whoText, $ } from './look.tsx';
 import type { Column } from './look.tsx';
 import { colorOf, mark } from './themes.tsx';
 import type { Theme } from './themes.tsx';
@@ -31,7 +31,7 @@ function CardItem({ t, c, card, s, live }: { t: Theme; c: Column; card: Card; s:
     <button className={card.need ? 'card need' : 'card'} id={'c-' + card.id} onClick={() => openPanel('card', card.id)} aria-current={live && isOpen('card', card.id)} data-kind={c.kind} style={css({ '--pc': pc, '--cb': bg, '--ci': ink })}>
       {t.art?.(c, card.need && t.id === 'stained-glass' ? '#F0A92B' : pc, p.color)}
       <span className="proj">{mark(p.color)}{p.name}</span><b>{card.title}</b>
-      {card.who && <span>{whoText(card)}</span>}{card.info && <span>{card.info}</span>}{card.need && <strong>{card.need.ask}</strong>}
+      {card.who && <span>{whoText(card)}</span>}{infoText(card, s) && <span>{infoText(card, s)}</span>}{card.need && <strong>{card.need.ask}</strong>}
     </button></li>;
 }
 const Head = ({ t, c }: { t: Theme; c: Column }) => <button className="head" id={'h-' + c.lane.id} onClick={() => openPanel('lane', c.lane.id)} title={c.lane.guidance}>{t.head?.(c)}<span className="name">{c.lane.name}</span><span className={c.full ? 'count full' : 'count'}>{countText(c)}</span></button>;
@@ -60,7 +60,7 @@ const Line = ({ children }: { children: ReactNode }) => <>{children}</>;
 export const openMachine = (id: string) => fade({ view: 'machines', at: id, panel: null, lane: null, menu: null }, () => $('scroll')?.focus({ preventScroll: true }));
 
 const Row = ({ c, on, waits }: { c: Card; on: boolean; waits: boolean }) => {
-  const p = project(c), agent = AGENTS.includes(c.who), info = [agent ? '' : c.who, /^\d+ min$/.test(c.info) ? 'Running' : c.info].filter(Boolean).join(', '), min = since(c.at);
+  const p = project(c), agent = AGENTS.includes(c.who), info = [agent ? '' : c.who, /^\d+ min$/.test(infoText(c)) ? 'Running' : infoText(c)].filter(Boolean).join(', '), min = since(c.at);
   return <button className={waits ? 'row waits' : 'row'} id={'w-' + c.id} onClick={() => openPanel('card', c.id)} aria-current={on} style={{ viewTransitionName: 'card-' + c.id }}>
     <b>{c.title}</b><span className="proj">{mark(p.color)}{p.name}</span><span>{laneOf(c).name}</span><span>{agent && c.who}</span><span>{c.machine && machineName(c.machine)}</span>
     {c.need ? <strong>{c.need.ask}</strong> : <span>{info}</span>}<span className="when">{min < 1 ? 'Now' : `${ago(min)} ago`}</span></button>;

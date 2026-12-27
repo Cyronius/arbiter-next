@@ -1,9 +1,11 @@
 // Turns changes into rows, and rows into the current state (2026-12-27)
 import type { Lists, State } from './model.ts';
 
-const LISTS = { board: 'boards', project: 'projects', card: 'cards' } as const;
+const LISTS = { board: 'boards', project: 'projects', card: 'cards', run: 'runs' } as const;
 type Thing = keyof typeof LISTS;
 type Item = { id: string; pos: number } & Record<string, any>;
+// Entries are the memory of a card. They are rows, but not a part of the state.
+export interface Entry { id: string; card: string; run: string; kind: 'you' | 'agent' | 'question' | 'answer' | 'decision' | 'failed' | 'fact' | 'state' | 'command' | 'file'; text: string; why?: string; exit?: number; at: number }
 export interface Change { type: `${Thing}.${'set' | 'del' | 'back'}`; content: { id: string; set?: Record<string, unknown>; add?: Record<string, unknown[]> } }
 export interface Row extends Change { machine: string; number: number; time: number }
 
@@ -39,7 +41,8 @@ export function diff(before: State, after: State): Change[] {
 }
 
 // Returns new objects only for the things that changed, so React can skip the rest.
-export function apply(s: State, { type, content: { id, set = {}, add = {} } }: Change): State {
+export function apply(s: State, { type, content: { id, set = {}, add = {} } }: { type: string; content: Change['content'] }): State {
+  if (type === 'entry') return s;
   const [thing, act] = type.split('.') as [Thing, string], list = LISTS[thing], live = s[list] as Item[], trash = s.trash[list] as Item[];
   const put = (a: Item[], b: Item[]) => ({ ...s, [list]: a, trash: { ...s.trash, [list]: b } }) as State;
   const old = live.find(x => x.id === id);

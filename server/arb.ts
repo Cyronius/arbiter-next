@@ -11,6 +11,7 @@ import { App } from './app.ts';
 import type { Page } from './app.ts';
 import { Ledger } from './db.ts';
 import { load, system, tailnet } from './machine.ts';
+import { Runs } from './runs.ts';
 
 const { values: opt } = parseArgs({ options: { port: { type: 'string', default: '4747' }, data: { type: 'string', default: path.join(os.homedir(), '.arbiter') }, demo: { type: 'boolean' }, state: { type: 'string' }, dev: { type: 'boolean' } } });
 
@@ -32,6 +33,7 @@ if (opt.demo) {
   if (!ledger.state.boards.length) ledger.change(s => { addBoard(s, 'Main', 'team'); return {}; });
   const machine: Machine = { ...ledger.local('config', newConfig()), id: ledger.machine, name: net?.name ?? ledger.machine, system: system(), load: null, others: [], peers: [], found: net?.found ?? [], limits: [] };
   app = new App(ledger, machine, { page });
+  app.runs = new Runs(app, opt.data);
   const measure = async () => { machine.load = await load(ledger.state.projects.map(p => p.folders[ledger.machine]).filter(Boolean)); app.tell({ machine }); };
   await measure();
   setInterval(() => { if (app.watched) measure(); }, 10000);
@@ -43,4 +45,5 @@ const port = await app.listen(+opt.port).catch(e => {
   console.error(`Port ${opt.port} is in use. If Arbiter already runs, open http://localhost:${opt.port}`);
   process.exit(1);
 });
+await app.runs?.start(port);
 console.log(`Arbiter${opt.demo ? ' demo' : ''}: http://localhost:${port}`);
